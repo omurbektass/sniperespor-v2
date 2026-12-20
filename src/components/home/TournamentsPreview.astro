@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import { sortByDateDesc } from '../../lib/tournament';
+import { withBase } from '../../lib/url';
+import TourCard from '../tournament/TourCard.astro';
+
+const list = sortByDateDesc(await getCollection('turnuvalar')).slice(0, 3);
+---
+<section id="turnuvalar" class="section tours" aria-labelledby="turnuvalar-baslik">
+  <div class="container">
+    <h2 id="turnuvalar-baslik" class="section-title reveal">TURNUVALAR</h2>
+    <p class="tours-sub reveal">Geçmiş turnuvalarımızın sonuçları, MVP'leri ve kareleri</p>
+    <div class="tours-grid">
+      {list.map((t, i) => <TourCard tour={t} delay={i * 90} />)}
+    </div>
+    <p class="tours-all reveal"><a class="btn btn-ghost" href={withBase('/turnuvalar/')}>Tüm turnuvalar →</a></p>
+  </div>
+</section>
+
+<style>
+  .tours-sub { text-align: center; color: var(--muted); margin: -1.6rem 0 2.4rem; }
+  .tours-grid { display: grid; gap: 1.2rem; }
+  @media (min-width: 700px) { .tours-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 380px)); justify-content: center; } }
+  .tours-all { text-align: center; margin: 2rem 0 0; }
+</style>

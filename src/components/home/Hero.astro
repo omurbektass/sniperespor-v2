@@ -1,0 +1,294 @@
+---
+import { heroGames } from '../../data/games';
+import { site } from '../../data/site';
+import { whatsappUrl } from '../../lib/whatsapp';
+import { withBase } from '../../lib/url';
+
+const games = heroGames();
+const total = String(games.length).padStart(2, '0');
+
+---
+<section id="giris" class="hero" aria-roledescription="karusel" aria-label="Öne çıkan oyunlar">
+  <div class="slides">
+    {games.map((g, i) => (
+      <div
+        class:list={['slide', { 'is-active': i === 0 }]}
+        data-name={g.name}
+        style={`--accent:${g.accent}`}
+        role="group"
+        aria-roledescription="slayt"
+        aria-label={`${i + 1} / ${games.length}: ${g.name}`}
+        aria-hidden={i === 0 ? 'false' : 'true'}
+      >
+        <div class="slide-media">
+          <video class="slide-video" muted playsinline loop preload="none" poster={withBase(g.image)} aria-hidden="true" tabindex="-1" disablepictureinpicture>
+            <source data-src={withBase(`${g.clip}.webm`)} type="video/webm" />
+            <source data-src={withBase(`${g.clip}.mp4`)} type="video/mp4" />
+          </video>
+        </div>
+        <div class="slide-cap">
+          <span class="slide-num">{String(i + 1).padStart(2, '0')}<small>/{total}</small></span>
+          <span class="slide-tag">{g.category}</span>
+          <span class="slide-name">{g.name}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="fx" aria-hidden="true">
+    <span class="fx-bar fx-bar--top"></span>
+    <span class="fx-bar fx-bar--bottom"></span>
+  </div>
+
+  <div class="hero-center container">
+    <svg class="scope" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="88" />
+      <circle cx="100" cy="100" r="58" />
+      <path d="M100 0v56M100 144v56M0 100h56M144 100h56" />
+    </svg>
+    <p class="kicker">Sancaktepe · İstanbul</p>
+    <h1 class="title">
+      <span class="title-main" data-text="SNIPER">SNIPER</span>
+      <span class="title-sub">ESPOR MERKEZİ</span>
+    </h1>
+    <p class="intro">
+      Sancaktepe'nin espor merkezi. Yüksek Hz monitörler, güçlü sistemler, direksiyon seti ve turnuvalar.
+      <span class="intro-hours">{site.hours} · Bayramlarda da açık</span>
+    </p>
+    <div class="cta">
+      <a class="btn" href={site.mapsUrl} target="_blank" rel="noopener">Yol Tarifi</a>
+      <a class="btn btn-ghost" href={whatsappUrl(site.phoneIntl)} target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="hero-controls container">
+    <div class="progress" aria-hidden="true"><span class="progress-fill"></span></div>
+    <div class="dots">
+      {games.map((g, i) => (
+        <button
+          class:list={['dot', { 'is-active': i === 0 }]}
+          type="button"
+          data-index={i}
+          aria-label={`${g.name} göster`}
+          aria-current={i === 0 ? 'true' : 'false'}
+        ></button>
+      ))}
+    </div>
+  </div>
+  <a class="scroll-hint" href="#oyunlar" aria-label="Aşağı kaydır"><span></span></a>
+</section>
+
+<script>
+  import '../../scripts/hero.ts';
+</script>
+
+<style>
+  .hero {
+    --slide-ms: 7s;
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100vh - 65px); /* başlık 64px + 1px çizgi */
+    min-height: max(560px, calc(100svh - 65px));
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+    background: #050507;
+  }
+
+  /* ---------- Slaytlar ---------- */
+  .slides, .slide, .slide-media, .slide-media::after, .fx { position: absolute; inset: 0; }
+  .slides { z-index: -2; }
+  .slide {
+    opacity: 0;
+    transform: scale(1.12);
+    /* Çıkan slayt solarken büyümez; ölçek, solma bittikten sonra sıfırlanır. */
+    transition: opacity .9s ease, transform 0s linear .9s, visibility 0s linear .9s;
+    visibility: hidden;
+  }
+  .slide.is-active {
+    opacity: 1;
+    transform: scale(1);
+    visibility: visible;
+    transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1), visibility 0s;
+  }
+  .slide-media {
+    background:
+      radial-gradient(ellipse at 70% 30%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 60%),
+      radial-gradient(ellipse at 15% 85%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 55%),
+      linear-gradient(135deg, #0b0b10 0%, color-mix(in srgb, var(--accent) 22%, #07070a) 100%);
+  }
+  /* Karartma + tarama çizgileri her slaytın içinde: başlık/etiket bunların üstünde kalır. */
+  .slide-media::after {
+    content: '';
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at center, rgba(5, 5, 7, .3) 0%, rgba(5, 5, 7, .55) 55%, rgba(5, 5, 7, .9) 100%),
+      linear-gradient(180deg, rgba(7, 7, 10, .35) 0%, transparent 30%, transparent 58%, rgba(7, 7, 10, .95) 100%);
+  }
+  .slide-video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    background: transparent;
+  }
+  .slide.is-active .slide-video { animation: drift var(--slide-ms) linear both; }
+  @keyframes drift { from { transform: scale(1); } to { transform: scale(1.06) translateX(-1%); } }
+
+  .slide-cap {
+    position: absolute;
+    left: max(1.25rem, calc((100% - 1180px) / 2));
+    bottom: 6.2rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: .9rem;
+    align-items: end;
+    max-width: calc(100% - 2.5rem);
+    font-family: var(--font-head);
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .7);
+  }
+  .slide-num {
+    grid-row: span 2;
+    font-size: 2.6rem; font-weight: 700; line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, .55);
+  }
+  .slide-num small { font-size: .9rem; -webkit-text-stroke: 0; color: var(--muted); margin-left: .15rem; }
+  .slide-tag {
+    justify-self: start;
+    font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+    color: #fff;
+    padding: .2rem .6rem;
+    border-left: 3px solid var(--accent);
+    background: rgba(0, 0, 0, .45);
+  }
+  .slide-name { font-size: clamp(1.2rem, 2.4vw, 1.8rem); font-weight: 700; letter-spacing: .04em; overflow-wrap: anywhere; }
+  .slide-cap > * { opacity: 0; transform: translateX(-18px); transition: opacity .5s ease, transform .5s ease; }
+  .slide.is-active .slide-cap > * { opacity: 1; transform: none; }
+  .slide.is-active .slide-tag { transition-delay: .45s; }
+  .slide.is-active .slide-name { transition-delay: .6s; }
+  .slide.is-active .slide-num { transition-delay: .35s; }
+
+  /* ---------- Sinematik katmanlar ---------- */
+  .fx { z-index: -1; pointer-events: none; }
+  .fx-bar { position: absolute; left: 0; right: 0; height: 5vh; background: #000; }
+  .fx-bar--top { top: 0; }
+  .fx-bar--bottom { bottom: 0; height: 3vh; }
+
+  /* ---------- Orta içerik ---------- */
+  .hero-center {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 4.5rem 0 9rem;
+  }
+  .scope {
+    position: absolute; top: 50%; left: 50%;
+    width: min(78vw, 520px);
+    translate: -50% -58%;
+    fill: none; stroke: rgba(255, 62, 62, .22); stroke-width: .6;
+    z-index: -1;
+    animation: scope-spin 60s linear infinite;
+  }
+  @keyframes scope-spin { to { rotate: 360deg; } }
+  .kicker {
+    margin: 0 0 .8rem;
+    font-family: var(--font-head); font-weight: 600;
+    font-size: .8rem; letter-spacing: .35em; text-transform: uppercase;
+    color: var(--orange);
+    animation: rise .8s ease .1s both;
+  }
+  .title { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: .9; }
+  .title-main {
+    position: relative;
+    font-size: clamp(3.6rem, 15vw, 9.5rem);
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding-left: .06em; /* harf aralığını ortala */
+    background: linear-gradient(100deg, #fff 0%, #fff 38%, var(--orange) 48%, var(--red) 55%, #fff 65%, #fff 100%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 28px rgba(255, 62, 62, .35));
+    animation: rise .9s cubic-bezier(.2, .7, .2, 1) .2s both, shine 6s ease-in-out 1.4s infinite;
+  }
+  @keyframes shine { 0%, 60% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
+  .title-sub {
+    margin-top: .5rem;
+    font-size: clamp(.95rem, 3.4vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: .5em;
+    padding-left: .5em;
+    color: var(--text);
+    animation: track 1.2s cubic-bezier(.2, .7, .2, 1) .45s both;
+  }
+  .intro {
+    max-width: 36rem;
+    margin: 1.4rem auto 0;
+    color: #d6d6de;
+    font-size: clamp(.98rem, 2.2vw, 1.12rem);
+    animation: rise .8s ease .7s both;
+  }
+  .intro-hours { display: block; margin-top: .35rem; font-size: .88rem; color: var(--muted); letter-spacing: .03em; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.8rem; animation: rise .8s ease .85s both; }
+  .cta .btn-ghost { backdrop-filter: blur(6px); background: rgba(0, 0, 0, .3); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes track { from { opacity: 0; letter-spacing: 1.1em; } to { opacity: 1; letter-spacing: .5em; } }
+
+  /* ---------- Kontroller ---------- */
+  .hero-controls {
+    position: relative;
+    display: flex; align-items: center; gap: 1.2rem;
+    padding-bottom: calc(3vh + 1.3rem);
+    padding-right: 10rem; /* sağ alttaki WhatsApp butonuyla çakışmasın */
+  }
+  .progress { flex: 1; height: 2px; background: rgba(255, 255, 255, .15); overflow: hidden; border-radius: 2px; }
+  .progress-fill { display: block; height: 100%; width: 100%; background: var(--grad); transform-origin: left; transform: scaleX(0); }
+  .progress-fill.is-running { animation: fill var(--slide-ms) linear forwards; }
+  .hero.is-paused .progress-fill, .hero.is-paused .slide.is-active .slide-video { animation-play-state: paused; }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .dots { display: flex; gap: .2rem; }
+  .dot {
+    width: 32px; height: 32px; padding: 0;
+    background: none; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .dot::before {
+    content: ''; width: 9px; height: 9px; border-radius: 999px;
+    background: rgba(255, 255, 255, .35);
+    transition: width .35s ease, background .35s ease;
+  }
+  .dot:hover::before { background: rgba(255, 255, 255, .7); }
+  .dot.is-active::before { width: 24px; background: var(--grad); }
+
+  .scroll-hint {
+    position: absolute; left: 50%; bottom: calc(3vh + 4.2rem); translate: -50% 0;
+    width: 22px; height: 34px; border: 2px solid rgba(255, 255, 255, .35); border-radius: 12px;
+    display: none;
+  }
+  .scroll-hint span { position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--orange); animation: wheel 1.8s ease-in-out infinite; }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+
+  @media (min-width: 900px) {
+    .scroll-hint { display: block; }
+    .slide-cap { bottom: 5.4rem; }
+  }
+  @media (max-width: 599px) {
+    .hero-center { padding: 2.5rem 0 8.5rem; }
+    .slide-cap { bottom: 5.3rem; column-gap: .6rem; }
+    .slide-num { font-size: 1.9rem; }
+    .fx-bar--top { height: 3vh; }
+    .kicker { font-size: .7rem; letter-spacing: .28em; }
+    .title-sub { letter-spacing: .32em; padding-left: .32em; animation-name: track-sm; }
+    @keyframes track-sm { from { opacity: 0; letter-spacing: .8em; } to { opacity: 1; letter-spacing: .32em; } }
+    .cta .btn { padding: .8rem 1.3rem; }
+    .hero-controls { padding-right: 4.5rem; gap: .8rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide, .slide.is-active { transform: none; }
+    .slide.is-active .slide-video, .scope, .title-main, .scroll-hint span { animation: none; }
+    .title-main { background-position: 100% 0; }
+    .progress { visibility: hidden; }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import { withBase } from '../lib/url';
+const home = withBase('/');
+const links = [
+  { label: 'Oyunlar', href: `${home}#oyunlar` },
+  { label: 'Sistemler', href: `${home}#sistemler` },
+  { label: 'Turnuvalar', href: withBase('/turnuvalar/') },
+  { label: 'Galeri', href: `${home}#galeri` },
+  { label: 'İletişim', href: `${home}#iletisim` },
+];
+const path = Astro.url.pathname;
+const isTour = path.startsWith(withBase('/turnuvalar'));
+---
+<header class="header" id="site-header">
+  <div class="container header-in">
+    <Logo />
+    <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menüyü aç">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Ana menü">
+      {links.map((l) => <a href={l.href} aria-current={l.label === 'Turnuvalar' && isTour ? 'page' : undefined}>{l.label}</a>)}
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.burger');
+  const nav = document.getElementById('site-nav');
+  const set = (open: boolean) => {
+    btn?.setAttribute('aria-expanded', String(open));
+    btn?.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
+    nav?.classList.toggle('open', open);
+  };
+  btn?.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav?.classList.contains('open')) { set(false); btn?.focus(); } });
+</script>
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(7,7,10,.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.07); }
+  .header-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; position: relative; }
+  .nav { display: flex; gap: 1.6rem; }
+  .nav a { color: var(--text); text-decoration: none; font-weight: 500; position: relative; padding: .3rem 0; }
+  .nav a::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--red), var(--orange)); transition: width .25s; }
+  .nav a:hover::after, .nav a:focus-visible::after { width: 100%; }
+  .burger { display: none; background: none; border: 0; padding: .6rem; cursor: pointer; flex-direction: column; gap: 5px; }
+  .burger span { display: block; width: 24px; height: 2px; background: var(--text); transition: transform .25s, opacity .25s; }
+  .burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @media (max-width: 899px) {
+    .burger { display: flex; }
+    :global(html.js) .nav { display: none; }
+    .nav { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #0a0a0e; border-bottom: 1px solid rgba(255,255,255,.08); padding: .5rem 1.25rem 1rem; }
+    :global(html.js) .nav.open { display: flex; }
+    :global(html.no-js) .burger { display: none; }
+    :global(html.no-js) .nav { display: flex; }
+    .nav a { padding: .9rem 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  }
+</style>

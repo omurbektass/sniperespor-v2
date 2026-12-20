@@ -1,0 +1,98 @@
+---
+import { formatDateTR } from '../../lib/tournament';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  title: string; description: string; date: string; time: string; status: string; game: string;
+  /** Arka plan için küçük görsel (base'siz kök yolu). */
+  backdrop?: string;
+}
+const { title, description, date, time, status, game, backdrop } = Astro.props;
+// "15 Kasım 2026 Valorant Turnuvası" → üst satır tarih, alt satır "Valorant Turnuvası".
+const m = title.match(/^(.*?)\s+(\S+\s+Turnuvası)$/i);
+const [line1, line2] = m ? [m[1], m[2]] : [title, ''];
+const past = status.toLocaleLowerCase('tr') === 'tamamlandı';
+const boxes = [
+  { label: 'TARİH', value: formatDateTR(date) },
+  { label: 'SAAT', value: time },
+  { label: 'DURUM', value: status },
+];
+---
+<section class="th" aria-labelledby="th-title">
+  {backdrop && <img class="th-bg" src={withBase(backdrop)} alt="" decoding="async" fetchpriority="high" width="800" height="450" />}
+  <div class="th-scan" aria-hidden="true"></div>
+  <div class="container th-in">
+    <a class="th-back" href={withBase('/turnuvalar/')}><span aria-hidden="true">←</span> Turnuvalara dön</a>
+    <p class="th-badge"><span class="th-dot" aria-hidden="true"></span>{past ? 'GEÇMİŞ TURNUVA' : status.toLocaleUpperCase('tr')} · {game.toLocaleUpperCase('tr')}</p>
+    <h1 id="th-title" class="th-title">
+      <span class="th-l1">{line1}</span>
+      {line2 && <span class="th-l2">{line2}</span>}
+    </h1>
+    <p class="th-desc">{description}</p>
+    <dl class="th-boxes">
+      {boxes.map((b, i) => (
+        <div class="th-box" style={`animation-delay:${300 + i * 110}ms`}>
+          <dt>{b.label}</dt>
+          <dd>{b.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .th { position: relative; overflow: hidden; isolation: isolate; padding: clamp(2.2rem, 6vw, 4.5rem) 0 clamp(2.6rem, 7vw, 5rem); text-align: center; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .th-bg {
+    position: absolute; inset: -40px; z-index: -2; width: calc(100% + 80px); height: calc(100% + 80px); max-width: none;
+    object-fit: cover; filter: blur(14px) saturate(1.15) brightness(.42); transform: scale(1.05);
+    animation: th-drift 26s ease-in-out infinite alternate;
+  }
+  .th::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,62,62,.28), transparent 60%), linear-gradient(180deg, rgba(7,7,10,.35), var(--bg) 96%);
+  }
+  .th-scan {
+    position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: -1; opacity: .55;
+    background: linear-gradient(90deg, transparent, var(--red), var(--orange), transparent);
+    animation: th-scan 6s linear infinite;
+  }
+  @keyframes th-scan { from { transform: translateY(0); } to { transform: translateY(520px); opacity: 0; } }
+  @keyframes th-drift { from { transform: scale(1.05) translate(0, 0); } to { transform: scale(1.14) translate(-2%, -2%); } }
+  .th-in { display: grid; justify-items: center; }
+  .th-back {
+    justify-self: start; margin-bottom: clamp(1.4rem, 4vw, 2.4rem); color: var(--muted); text-decoration: none;
+    font: 600 .95rem var(--font-head); letter-spacing: .06em; text-transform: uppercase; transition: color .2s;
+  }
+  .th-back span { display: inline-block; transition: transform .25s; }
+  .th-back:hover { color: var(--text); }
+  .th-back:hover span { transform: translateX(-4px); }
+  .th-badge {
+    display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.1rem; padding: .35rem .9rem; border-radius: 999px;
+    border: 1px solid rgba(255,62,62,.45); background: rgba(255,62,62,.1);
+    font: 700 .78rem/1.4 var(--font-head); letter-spacing: .14em; color: #ffb3b3;
+    animation: th-up .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .th-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); }
+  .th-title { display: grid; gap: .15em; margin: 0 0 1rem; text-transform: uppercase; }
+  .th-l1 { animation: th-up .8s .08s cubic-bezier(.2,.7,.2,1) both; }
+  .th-l2 {
+    font-size: .55em; letter-spacing: .12em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: th-up .8s .18s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .th-desc { max-width: 46ch; margin: 0 auto 2rem; color: #c9c9d2; font-size: 1.05rem; animation: th-up .8s .26s cubic-bezier(.2,.7,.2,1) both; }
+  .th-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; width: min(640px, 100%); margin: 0; }
+  .th-box {
+    position: relative; overflow: hidden; display: flex; flex-direction: column-reverse; gap: .25rem;
+    padding: 1rem .6rem; border-radius: 12px; background: rgba(17,17,22,.78); border: 1px solid rgba(255,255,255,.09);
+    backdrop-filter: blur(6px); animation: th-up .7s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .th-box::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--grad); transform: scaleX(.35); transition: transform .4s; }
+  .th-box:hover::after { transform: scaleX(1); }
+  .th-box dt { font: 600 .72rem var(--font-head); letter-spacing: .18em; color: var(--muted); }
+  .th-box dd { margin: 0; font: 700 clamp(1rem, 3.2vw, 1.3rem)/1.2 var(--font-head); color: var(--text); }
+  @keyframes th-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .th-bg, .th-scan { animation: none !important; }
+    .th-scan { display: none; }
+  }
+</style>

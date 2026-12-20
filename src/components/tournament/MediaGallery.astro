@@ -1,0 +1,87 @@
+---
+import { thumbOf, largeOf } from '../../lib/tournament';
+import { withBase } from '../../lib/url';
+
+type Media = { type: 'image' | 'video'; src: string; alt?: string };
+interface Props { media: Media[]; title: string; subtitle?: string; }
+const {
+  media, title,
+  subtitle = 'Turnuvanın en heyecanlı anları, öne çıkan vuruşlar ve e-spor merkezimizden manzaralar.',
+} = Astro.props;
+let photoNo = 0;
+let videoNo = 0;
+const items = media.map((m) => {
+  const video = m.type === 'video';
+  const label = m.alt ?? (video ? `${title} videosu${++videoNo > 1 ? ` ${videoNo}` : ''}` : `${title} – kare ${++photoNo}`);
+  return {
+    video,
+    label,
+    href: withBase(video ? m.src : largeOf(m.src)),
+    thumb: withBase(thumbOf(m.src)),
+  };
+});
+---
+<section class="section mg" aria-labelledby="mg-title">
+  <div class="container">
+    <h2 id="mg-title" class="tsec-title center reveal">MAÇTAN <span>KARELER &amp; VİDEOLAR</span></h2>
+    <p class="tsec-sub reveal">{subtitle}</p>
+    <div class="mg-grid" data-tour-gallery>
+      {items.map((it, i) => (
+        <a
+          class:list={['mg-item reveal', { 'is-video': it.video }]}
+          href={it.href}
+          data-lightbox
+          data-type={it.video ? 'video' : undefined}
+          aria-label={it.video ? `${it.label} (oynat)` : undefined}
+          style={`transition-delay:${(i % 4) * 80}ms`}
+        >
+          <img src={it.thumb} alt={it.video ? '' : it.label} loading="lazy" decoding="async" width="800" height="450" />
+          {it.video
+            ? <span class="mg-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg></span>
+            : <span class="mg-zoom" aria-hidden="true">⤢</span>}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initLightbox } from '../../scripts/lightbox';
+  document.querySelectorAll<HTMLElement>('[data-tour-gallery]').forEach((root) => initLightbox(root));
+</script>
+
+<style>
+  .mg-grid { display: grid; gap: .8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 800px) { .mg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width: 1100px) { .mg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .mg-item {
+    position: relative; display: block; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 3; border-radius: 14px;
+    background: #111; border: 1px solid rgba(255,255,255,.08);
+    transition: opacity .7s ease, transform .7s ease, box-shadow .4s, border-color .4s;
+  }
+  .mg-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s; filter: saturate(.92); }
+  .mg-item:hover img, .mg-item:focus-visible img { transform: scale(1.08); filter: saturate(1.12); }
+  .mg-item::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgba(7,7,10,.6)); }
+  .mg-item::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.2) 50%, transparent 65%);
+    transform: translateX(-120%); transition: transform .9s ease;
+  }
+  .mg-item:hover, .mg-item:focus-visible { border-color: rgba(255,62,62,.65); box-shadow: 0 0 0 1px rgba(255,62,62,.35), 0 16px 44px rgba(255,62,62,.28); }
+  .mg-item:hover::after, .mg-item:focus-visible::after { transform: translateX(120%); }
+  .mg-zoom {
+    position: absolute; right: .7rem; bottom: .7rem; z-index: 2; width: 36px; height: 36px; display: grid; place-items: center;
+    border-radius: 50%; background: rgba(17,17,22,.75); color: #fff; opacity: 0; transform: scale(.8); transition: opacity .3s, transform .3s, background .3s;
+  }
+  .mg-item:hover .mg-zoom, .mg-item:focus-visible .mg-zoom { opacity: 1; transform: none; background: var(--red); }
+  @media (hover: none) { .mg-zoom { opacity: 1; transform: none; } }
+  .mg-play {
+    position: absolute; left: 50%; top: 50%; z-index: 2; width: 62px; height: 62px; margin: -31px 0 0 -31px;
+    display: grid; place-items: center; border-radius: 50%; color: #fff; padding-left: 3px;
+    background: rgba(255,62,62,.88); box-shadow: 0 0 0 0 rgba(255,62,62,.6);
+    animation: mg-pulse 2.2s ease-out infinite; transition: transform .3s;
+  }
+  .mg-item:hover .mg-play { transform: scale(1.12); }
+  @keyframes mg-pulse { 0% { box-shadow: 0 0 0 0 rgba(255,62,62,.55); } 100% { box-shadow: 0 0 0 18px rgba(255,62,62,0); } }
+  @media (prefers-reduced-motion: reduce) { .mg-play { animation: none !important; } }
+</style>

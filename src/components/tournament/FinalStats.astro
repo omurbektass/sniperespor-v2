@@ -1,0 +1,60 @@
+---
+import { kda } from '../../lib/tournament';
+
+type P = { name: string; k: number; d: number; a: number; firstBlood: number; plants: number; defuses: number };
+interface Props { finalStats: { title: string; teams: { label: string; players: P[] }[] }; }
+const { finalStats } = Astro.props;
+---
+<section class="section fs" aria-labelledby="fs-title">
+  <div class="container">
+    <h2 id="fs-title" class="tsec-title center reveal">{finalStats.title}</h2>
+    <div class="fs-grid">
+      {finalStats.teams.map((t, i) => (
+        <div class:list={['fs-table reveal', { champ: i === 0 }]} style={`transition-delay:${i * 120}ms`} tabindex="0" role="region" aria-label={t.label}>
+          <table>
+            <caption>{t.label}</caption>
+            <thead>
+              <tr><th scope="col">Oyuncu</th><th scope="col">K / D / A</th><th scope="col">İlk kan</th><th scope="col">Spike kurma</th><th scope="col">Spike imha</th></tr>
+            </thead>
+            <tbody>
+              {t.players.map((p) => (
+                <tr>
+                  <th scope="row">{p.name}</th>
+                  <td>{kda(p)}</td>
+                  <td>{p.firstBlood}</td>
+                  <td>{p.plants}</td>
+                  <td>{p.defuses}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .fs-grid { display: grid; gap: 1.4rem; }
+  @media (min-width: 1000px) { .fs-grid { grid-template-columns: 1fr 1fr; } }
+  .fs-table {
+    overflow-x: auto; border-radius: 14px; background: var(--card); border: 1px solid rgba(255,255,255,.08);
+    transition: opacity .7s ease, transform .7s ease, border-color .3s;
+  }
+  .fs-table.champ { border-color: rgba(255,209,102,.3); }
+  .fs-table:hover { border-color: rgba(255,62,62,.45); }
+  table { width: 100%; min-width: 460px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption {
+    text-align: left; padding: 1rem 1.1rem .7rem; font: 700 1rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .champ caption { color: #ffd166; }
+  th, td { padding: .6rem .75rem; text-align: center; white-space: nowrap; }
+  thead th { white-space: normal; }
+  thead th { font: 600 .72rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid rgba(255,255,255,.1); }
+  thead th:first-child, tbody th { text-align: left; }
+  tbody th { font-weight: 600; }
+  tbody tr { transition: background .2s; }
+  tbody tr:nth-child(odd) { background: rgba(255,255,255,.025); }
+  tbody tr:hover { background: rgba(255,62,62,.08); }
+  td:nth-child(2) { color: var(--orange); font-weight: 700; }
+</style>

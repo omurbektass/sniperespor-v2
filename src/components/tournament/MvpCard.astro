@@ -1,0 +1,69 @@
+---
+import { thumbOf } from '../../lib/tournament';
+import { withBase } from '../../lib/url';
+
+interface Props { mvp: { name: string; image: string; kills: number; deaths: number; acs?: number }; title: string; }
+const { mvp, title } = Astro.props;
+const stats = [
+  ...(mvp.acs !== undefined ? [{ label: 'ÇATIŞMA SKORU', value: mvp.acs, hot: true }] : []),
+  { label: 'ÖLDÜRME', value: mvp.kills, hot: false },
+  { label: 'ÖLÜM', value: mvp.deaths, hot: false },
+];
+---
+<div class="mvp reveal">
+  <h2 class="tsec-title">TURNUVA <span>MVP’Sİ</span></h2>
+  <article class="mvp-card">
+    <div class="mvp-photo">
+      <img src={withBase(thumbOf(mvp.image))} alt={`${mvp.name}, ${title} MVP’si`} loading="lazy" decoding="async" width="800" height="800" />
+      <span class="mvp-badge">ELİT STATÜ</span>
+      <p class="mvp-name"><span class="mvp-crown" aria-hidden="true">★</span>{mvp.name}</p>
+      <span class="mvp-shine" aria-hidden="true"></span>
+    </div>
+    <dl class="mvp-stats" style={`--n:${stats.length}`}>
+      {stats.map((s) => (
+        <div class:list={['mvp-stat', { hot: s.hot }]}>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </article>
+</div>
+
+<style>
+  .mvp-card {
+    position: relative; overflow: hidden; border-radius: 18px; background: var(--card);
+    border: 1px solid rgba(255,209,102,.28); box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,62,62,.05);
+    transition: box-shadow .4s, border-color .4s, transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .mvp-card:hover { border-color: rgba(255,209,102,.6); box-shadow: 0 24px 70px rgba(255,170,40,.18); }
+  .mvp-photo { position: relative; aspect-ratio: 4 / 3.4; overflow: hidden; background: #160b0b; }
+  .mvp-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform 1s cubic-bezier(.2,.7,.2,1); }
+  .mvp-card:hover .mvp-photo img { transform: scale(1.05); }
+  .mvp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(10,10,12,.92) 96%); }
+  .mvp-badge {
+    position: absolute; top: 1rem; left: 1rem; z-index: 2; padding: .3rem .75rem; border-radius: 6px;
+    background: linear-gradient(90deg, #ffd166, #ff9f1c); color: #1a1000; font: 700 .72rem/1.4 var(--font-head); letter-spacing: .14em;
+    box-shadow: 0 6px 20px rgba(255,170,40,.35);
+  }
+  .mvp-name {
+    position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1rem; z-index: 2; margin: 0;
+    font: 700 clamp(1.7rem, 5vw, 2.4rem)/1.1 var(--font-head); letter-spacing: .02em; text-shadow: 0 4px 24px rgba(0,0,0,.8);
+    overflow-wrap: anywhere;
+  }
+  .mvp-crown { color: #ffd166; margin-right: .45rem; font-size: .75em; vertical-align: .1em; }
+  .mvp-shine {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: linear-gradient(115deg, transparent 38%, rgba(255,240,200,.25) 50%, transparent 62%);
+    transform: translateX(-120%); animation: mvp-shine 5.5s ease-in-out 1.2s infinite;
+  }
+  @keyframes mvp-shine { 0% { transform: translateX(-120%); } 35%, 100% { transform: translateX(120%); } }
+  .mvp-stats { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; border-top: 1px solid rgba(255,255,255,.07); }
+  .mvp-stat { display: flex; flex-direction: column-reverse; gap: .2rem; padding: 1rem .5rem 1.1rem; text-align: center; }
+  .mvp-stat + .mvp-stat { border-left: 1px solid rgba(255,255,255,.07); }
+  .mvp-stat dt { font: 600 .68rem/1.3 var(--font-head); letter-spacing: .14em; color: var(--muted); }
+  .mvp-stat dd { margin: 0; font: 700 clamp(1.5rem, 4vw, 2rem)/1 var(--font-head); }
+  .mvp-stat:last-child dd { color: var(--orange); }
+  .mvp-stat.hot dd { background: linear-gradient(90deg, #ffd166, #ff9f1c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .mvp-shine { display: none; } }
+</style>

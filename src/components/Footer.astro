@@ -1,0 +1,34 @@
+---
+import { site } from '../data/site';
+import { whatsappUrl } from '../lib/whatsapp';
+---
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <strong class="footer-name">{site.name}</strong>
+      <address>{site.address}</address>
+      <a href={site.mapsUrl} target="_blank" rel="noopener">Yol Tarifi Al →</a>
+    </div>
+    <div>
+      <p>{site.hours}</p>
+      <p class="muted">{site.hoursNote}</p>
+    </div>
+    <div class="footer-links">
+      <a href={`tel:+${site.phoneIntl}`}>{site.phoneDisplay}</a>
+      <a href={whatsappUrl(site.phoneIntl)} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+  <p class="container copy muted">© {new Date().getFullYear()} {site.name}. Tüm hakları saklıdır.</p>
+</footer>
+<style>
+  .footer { border-top: 1px solid rgba(255,255,255,.08); padding: 2.5rem 0 5rem; margin-top: 4rem; background: #050507; }
+  .footer-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .footer-name { font-family: var(--font-head); font-size: 1.15rem; color: var(--red); }
+  .footer p, .footer address { margin: .3rem 0; font-style: normal; }
+  .footer-grid > div > a { text-decoration: none; font-weight: 700; }
+  .footer-links { display: flex; flex-direction: column; gap: .4rem; }
+  .footer-links a { color: var(--text); text-decoration: none; }
+  .footer-links a:hover { color: var(--orange); }
+  .copy { margin-top: 2rem; font-size: .85rem; }
+</style>

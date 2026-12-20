@@ -1,0 +1,45 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TourHero from '../../components/tournament/TourHero.astro';
+import MvpCard from '../../components/tournament/MvpCard.astro';
+import Leaderboard from '../../components/tournament/Leaderboard.astro';
+import Bracket from '../../components/tournament/Bracket.astro';
+import FinalStats from '../../components/tournament/FinalStats.astro';
+import MediaGallery from '../../components/tournament/MediaGallery.astro';
+import { thumbOf } from '../../lib/tournament';
+
+export async function getStaticPaths() {
+  const list = await getCollection('turnuvalar');
+  return list.map((t) => ({ params: { slug: t.id }, props: { tour: t } }));
+}
+
+interface Props { tour: CollectionEntry<'turnuvalar'>; }
+const { tour } = Astro.props;
+const d = tour.data;
+const coverSrc = d.cover ?? d.media.find((m) => m.type === 'image')?.src ?? d.mvp?.image;
+const cover = coverSrc ? thumbOf(coverSrc) : undefined;
+const hasLeaderboard = !!d.leaderboard && d.leaderboard.entries.length > 0;
+---
+<Base title={`${d.title} – Sniper Espor Merkezi`} description={`${d.description} Sniper Espor Merkezi, Sancaktepe.`} image={cover}>
+  <main id="icerik" class="tour-page">
+    <TourHero title={d.title} description={d.description} date={d.date} time={d.time} status={d.status} game={d.game} backdrop={cover} />
+    {(d.mvp || hasLeaderboard) && (
+      <section class="section ml" aria-label="MVP ve liderlik tablosu">
+        <div class:list={['container ml-grid', { single: !(d.mvp && hasLeaderboard) }]}>
+          {d.mvp && <MvpCard mvp={d.mvp} title={d.title} />}
+          {hasLeaderboard && <Leaderboard leaderboard={d.leaderboard!} />}
+        </div>
+      </section>
+    )}
+    {d.bracket && d.bracket.groups.length > 0 && <Bracket bracket={d.bracket} />}
+    {d.finalStats && d.finalStats.teams.length > 0 && <FinalStats finalStats={d.finalStats} />}
+    {d.media.length > 0 && <MediaGallery media={d.media} title={d.title} />}
+  </main>
+</Base>
+
+<style>
+  .ml-grid { display: grid; gap: 2.4rem; align-items: start; }
+  @media (min-width: 900px) { .ml-grid:not(.single) { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem; } }
+  .ml-grid.single { max-width: 720px; }
+</style>

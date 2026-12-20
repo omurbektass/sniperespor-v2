@@ -1,0 +1,132 @@
+---
+import { kda } from '../../lib/tournament';
+
+type P = { name: string; k: number; d: number; a: number };
+interface Props {
+  bracket: {
+    intro?: string;
+    groups: { name: string; players: P[] }[];
+    finalists: { name: string; players: string[] }[];
+    final: { name: string; teams: { label: string; players: P[] }[] };
+  };
+}
+const { bracket } = Astro.props;
+// Finale yükselenler kendi grubunda işaretlenir (aynı oyuncu iki grupta oynamış olabilir).
+const sameShape = bracket.groups.length === bracket.finalists.length;
+const allFinalists = new Set(bracket.finalists.flatMap((f) => f.players));
+const advancedIn = (gi: number, name: string) =>
+  sameShape ? bracket.finalists[gi].players.includes(name) : allFinalists.has(name);
+---
+<section class="section br" aria-labelledby="br-title">
+  <div class="container">
+    <h2 id="br-title" class="tsec-title center reveal">TURNUVA <span>TABLOSU</span></h2>
+    {bracket.intro && <p class="tsec-sub reveal">{bracket.intro}</p>}
+    <div class="br-grid">
+      <div class="br-col">
+        <h3 class="br-stage reveal"><span>01</span> ELEMELER</h3>
+        <div class="br-stack reveal">
+          {bracket.groups.map((g, gi) => (
+            <div class="br-box">
+              <h4 class="br-head">{g.name}</h4>
+              <ol class="br-list">
+                {g.players.map((p) => (
+                  <li class:list={[{ adv: advancedIn(gi, p.name) }]}>
+                    <span class="br-name">{p.name}{advancedIn(gi, p.name) && <span class="sr-only"> (finale yükseldi)</span>}</span>
+                    <span class="br-kda">{kda(p)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="br-col">
+        <h3 class="br-stage reveal" style="transition-delay:120ms"><span>02</span> FİNALİSTLER</h3>
+        <div class="br-stack reveal" style="transition-delay:120ms">
+          {bracket.finalists.map((f) => (
+            <div class="br-box fin">
+              <h4 class="br-head">{f.name}</h4>
+              <ul class="br-list">
+                {f.players.map((n) => <li><span class="br-name">{n}</span><span class="br-check" aria-hidden="true">✓</span></li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="br-col last">
+        <h3 class="br-stage reveal" style="transition-delay:240ms"><span>03</span> <span class="br-trophy" aria-hidden="true">🏆</span>{bracket.final.name}</h3>
+        <div class="br-stack reveal" style="transition-delay:240ms">
+          <div class="br-box final">
+            {bracket.final.teams.map((t, i) => (
+              <div class:list={['br-team', { champ: i === 0 }]}>
+                <h4 class="br-head">{t.label}{i === 0 && <span class="br-cup" aria-hidden="true"> ★</span>}</h4>
+                <ol class="br-list">
+                  {t.players.map((p) => <li><span class="br-name">{p.name}</span><span class="br-kda">{kda(p)}</span></li>)}
+                </ol>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .br { background: linear-gradient(180deg, transparent, rgba(255,62,62,.04) 40%, transparent); }
+  .br-grid { display: grid; gap: 2.2rem; }
+  .br-col { display: grid; gap: .8rem; position: relative; }
+  .br-stack { display: grid; gap: 1rem; position: relative; }
+  @media (min-width: 1000px) {
+    /* Başlıklar bir satırda, kutu yığınları ikinci satırda dikey ortalı: bağlantılar hizalanır. */
+    .br-grid { grid-template-columns: 1.15fr 1fr 1.15fr; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 3rem; row-gap: .8rem; }
+    .br-col { display: contents; }
+    .br-stack { align-self: center; }
+  }
+  .br-stage { display: flex; align-items: center; gap: .6rem; margin: 0 0 .2rem; font-size: 1rem; letter-spacing: .12em; color: #d6d6de; }
+  .br-stage > span:first-child { font-size: .75rem; padding: .15rem .45rem; border-radius: 6px; background: var(--grad); color: #fff; }
+  .br-trophy { font-size: 1.1rem; }
+  .br-box {
+    position: relative; border-radius: 14px; background: var(--card); border: 1px solid rgba(255,255,255,.08);
+    padding: .9rem 1rem 1rem; transition: border-color .3s, box-shadow .3s;
+  }
+  .br-box:hover { border-color: rgba(255,62,62,.45); box-shadow: 0 10px 34px rgba(255,62,62,.12); }
+  .br-head { margin: 0 0 .6rem; font-size: .85rem; letter-spacing: .12em; color: var(--red); }
+  .fin .br-head { color: #4ade80; }
+  .br-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+  .br-list li { display: flex; justify-content: space-between; gap: .8rem; padding: .32rem .5rem; border-radius: 6px; font-size: .92rem; }
+  .br-list li:nth-child(odd) { background: rgba(255,255,255,.025); }
+  .br-name { overflow-wrap: anywhere; }
+  .br-kda { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: .85rem; }
+  .br-list li.adv { box-shadow: inset 2px 0 0 #4ade80; }
+  .br-list li.adv .br-name { color: #fff; font-weight: 600; }
+  .br-check { color: #4ade80; font-weight: 700; }
+  .final { padding: 0; overflow: hidden; border-color: rgba(255,209,102,.3); }
+  .br-team { padding: .9rem 1rem 1rem; }
+  .br-team + .br-team { border-top: 1px dashed rgba(255,255,255,.12); opacity: .85; }
+  .br-team .br-head { color: var(--muted); }
+  .champ { background: linear-gradient(135deg, rgba(255,209,102,.12), transparent 60%); }
+  .champ .br-head { color: #ffd166; }
+  .br-cup { color: #ffd166; }
+
+  /* Bağlantı çizgileri (yalnız CSS, süs). Mobil: sütunlar arası dikey ok; masaüstü: braket. */
+  @media (max-width: 999.98px) {
+    .br-col:not(.last)::after {
+      content: ''; position: absolute; left: 50%; bottom: -1.9rem; width: 2px; height: 1.6rem; transform: translateX(-50%);
+      background: linear-gradient(var(--red), var(--orange));
+    }
+  }
+  @media (min-width: 1000px) {
+    .br-col:not(.last) .br-box::after {
+      content: ''; position: absolute; right: -1.5rem; top: 50%; width: 1.5rem; height: 2px; background: rgba(255,62,62,.6);
+    }
+    /* İki eşit kutu: merkezleri %25 ve %75 civarında (aradaki boşluk payıyla). */
+    .br-col:not(.last) .br-stack::before {
+      content: ''; position: absolute; right: -1.5rem; width: 2px; top: calc(25% - .25rem); bottom: calc(25% - .25rem); background: rgba(255,62,62,.6);
+    }
+    .br-col:not(.last) .br-stack::after {
+      content: ''; position: absolute; right: -3rem; top: 50%; width: 1.5rem; height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--orange)); box-shadow: 0 0 10px rgba(255,62,62,.7);
+    }
+  }
+</style>

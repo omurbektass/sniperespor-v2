@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { withBase } from '../lib/url';
+---
+<Base noindex title="Sayfa bulunamadı – Sniper Espor Merkezi" description="Aradığınız sayfa bulunamadı. Sniper Espor Merkezi ana sayfasına dönüp oyunlara, sistemlere ve turnuvalara göz atabilirsiniz.">
+  <main id="icerik" class="container nf">
+    <h1>Sayfa bulunamadı</h1>
+    <p class="muted">Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+    <a class="btn" href={withBase('/')}>Ana sayfaya dön</a>
+  </main>
+</Base>
+<style>
+  .nf { text-align: center; padding: 7rem 0 5rem; }
+</style>

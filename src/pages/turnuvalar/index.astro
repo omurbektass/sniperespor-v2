@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TourCard from '../../components/tournament/TourCard.astro';
+import { sortByDateDesc } from '../../lib/tournament';
+
+const list = sortByDateDesc(await getCollection('turnuvalar'));
+---
+<Base title="Turnuvalar – Sniper Espor Merkezi" description="Sniper Espor Merkezi turnuva arşivi: geçmiş turnuvaların sonuçları, MVP'leri, liderlik tabloları, final istatistikleri ve etkinlik galerileri.">
+  <main id="icerik" class="section tl">
+    <div class="container">
+      <header class="tl-head">
+        <p class="tl-kicker">ARŞİV</p>
+        <h1 class="tl-title">TURNUVA<span>LAR</span></h1>
+        <p class="tl-sub">Geçmiş turnuvalarımızın sonuçları, MVP'leri, tabloları ve kareleri. Yeniden eskiye.</p>
+      </header>
+      <div class="tl-grid">
+        {list.map((t, i) => <TourCard tour={t} delay={(i % 3) * 90} />)}
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .tl-head { text-align: center; margin-bottom: clamp(2rem, 5vw, 3.2rem); }
+  .tl-kicker { margin: 0 0 .5rem; font: 700 .8rem var(--font-head); letter-spacing: .3em; color: var(--red); animation: tl-up .7s cubic-bezier(.2,.7,.2,1) both; }
+  .tl-title { margin: 0 0 .8rem; animation: tl-up .8s .08s cubic-bezier(.2,.7,.2,1) both; }
+  .tl-title span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tl-sub { max-width: 52ch; margin: 0 auto; color: var(--muted); animation: tl-up .8s .16s cubic-bezier(.2,.7,.2,1) both; }
+  .tl-grid { display: grid; gap: 1.2rem; }
+  @media (min-width: 700px) { .tl-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 380px)); justify-content: center; } }
+  @keyframes tl-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+</style>

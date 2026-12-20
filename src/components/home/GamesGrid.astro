@@ -1,0 +1,54 @@
+---
+import { games } from '../../data/games';
+import GameCard from './GameCard.astro';
+---
+<section id="oyunlar" class="section games" aria-labelledby="oyunlar-baslik">
+  <div class="container">
+    <h2 id="oyunlar-baslik" class="section-title reveal">OYUNLARIMIZ</h2>
+    <p class="games-sub reveal">Kafemizde en çok oynanan oyunlar</p>
+    <div class="games-grid">
+      {games.map((g) => <GameCard game={g} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Klibi olan kartlarda, yalnızca fareli cihazlarda hover/odakta klip oynar.
+  // Kaynaklar ilk hover'da atanır: sayfa açılışında video inmez.
+  const hover = window.matchMedia('(hover: hover)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+
+  document.querySelectorAll<HTMLElement>('#oyunlar .game-card').forEach((card) => {
+    const v = card.querySelector<HTMLVideoElement>('.gc-video');
+    if (!v) return;
+    const start = () => {
+      if (!hover.matches || reduce.matches || saveData) return;
+      if (!v.dataset.loaded) {
+        v.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => { s.src = s.dataset.src!; });
+        v.dataset.loaded = '1';
+        v.muted = true;
+        v.load();
+      }
+      v.play().then(() => v.classList.add('is-playing')).catch(() => { /* klip yoksa görsel kalır */ });
+    };
+    const stop = () => { v.classList.remove('is-playing'); if (!v.paused) v.pause(); };
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('focus', start);
+    card.addEventListener('blur', stop);
+  });
+</script>
+
+<style>
+  .games { position: relative; }
+  .games .section-title { margin-bottom: .6rem; letter-spacing: .08em; }
+  .games-sub { text-align: center; color: var(--muted); margin: 0 0 2.2rem; }
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem;
+  }
+  @media (min-width: 640px) { .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width: 1024px) { .games-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; } }
+</style>
