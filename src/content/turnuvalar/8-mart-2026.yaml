@@ -1,0 +1,190 @@
+title: 8 Mart 2026 Valorant Turnuvası
+date: "2026-03-08"
+time: "15:00"
+status: Tamamlandı
+game: Valorant
+description: 8 Mart turnuvasının sonuçları ve etkinlik galerisi.
+mvp:
+  name: 愛してます
+  image: /turnuvalar/8-mart-2026/mvp.jpg
+  kills: 24
+  deaths: 15
+  acs: 310
+leaderboard:
+  entries:
+    - name: 愛してます
+      k: 24
+      d: 15
+      a: 1
+      acs: 310
+    - name: tokito
+      k: 23
+      d: 16
+      a: 4
+      acs: 288
+    - name: Love you
+      k: 19
+      d: 20
+      a: 7
+      acs: 285
+bracket:
+  intro: Deathmatch elemelerinden 5v5 Büyük Final'e uzanan hayatta kalma mücadelesi.
+  groups:
+    - name: "DEATHMATCH: GRUP 1"
+      players:
+        - name: tokito
+          k: 40
+          d: 16
+          a: 4
+        - name: 愛してます
+          k: 38
+          d: 23
+          a: 4
+        - name: 28hasanege34
+          k: 34
+          d: 26
+          a: 3
+        - name: Samurai100
+          k: 30
+          d: 15
+          a: 0
+        - name: Yusufduyan
+          k: 28
+          d: 24
+          a: 5
+        - name: YETİMISIRAN
+          k: 25
+          d: 29
+          a: 9
+        - name: akın
+          k: 21
+          d: 28
+          a: 5
+        - name: woronBABA
+          k: 11
+          d: 25
+          a: 5
+        - name: vapurmotoru
+          k: 9
+          d: 29
+          a: 8
+        - name: mamimanami126
+          k: 7
+          d: 28
+          a: 6
+    - name: "DEATHMATCH: GRUP 2"
+      players:
+        - name: King of Legends
+          k: 40
+          d: 19
+          a: 2
+        - name: Love you
+          k: 38
+          d: 17
+          a: 1
+        - name: Vasili Zaytsev
+          k: 30
+          d: 27
+          a: 8
+        - name: roxe1
+          k: 29
+          d: 28
+          a: 9
+        - name: ajmmsttarr
+          k: 26
+          d: 30
+          a: 6
+        - name: Okeanos1
+          k: 24
+          d: 25
+          a: 7
+        - name: akkoca37
+          k: 24
+          d: 30
+          a: 7
+        - name: STROM3161
+          k: 23
+          d: 30
+          a: 5
+        - name: THATSMYJASON
+          k: 19
+          d: 30
+          a: 2
+        - name: TurboS****İ31
+          k: 13
+          d: 30
+          a: 7
+  finalists:
+    - name: GRUP 1 FİNALİSTLERİ
+      players:
+        - tokito
+        - 愛してます
+        - 28hasanege34
+        - Samurai100
+        - Yusufduyan
+    - name: GRUP 2 FİNALİSTLERİ
+      players:
+        - King of Legends
+        - Love you
+        - Vasili Zaytsev
+        - roxe1
+        - ajmmsttarr
+  final:
+    name: BÜYÜK FİNAL (5v5)
+    teams:
+      - label: ŞAMPİYON TAKIM
+        players:
+          - name: 愛してます
+            k: 24
+            d: 15
+            a: 1
+          - name: roxe1
+            k: 20
+            d: 19
+            a: 6
+          - name: Samurai100
+            k: 18
+            d: 13
+            a: 5
+          - name: Vasili Zaytsev
+            k: 14
+            d: 13
+            a: 10
+          - name: 28hasanege34
+            k: 12
+            d: 14
+            a: 4
+      - label: 2. TAKIM
+        players:
+          - name: tokito
+            k: 23
+            d: 16
+            a: 4
+          - name: Love you
+            k: 19
+            d: 20
+            a: 7
+          - name: King of Legends
+            k: 16
+            d: 17
+            a: 0
+          - name: Yusufduyan
+            k: 10
+            d: 17
+            a: 9
+          - name: ajmmsttarr
+            k: 6
+            d: 18
+            a: 2
+media:
+  - type: image
+    src: /turnuvalar/8-mart-2026/galeri/1.jpeg
+    alt: Turnuva Karesi 1
+  - type: image
+    src: /turnuvalar/8-mart-2026/galeri/2.jpeg
+    alt: Turnuva Karesi 2
+  - type: image
+    src: /turnuvalar/8-mart-2026/galeri/3.jpeg
+    alt: Turnuva Karesi 3
+  - type: video
+    src: /turnuvalar/8-mart-2026/galeri/4.mp4

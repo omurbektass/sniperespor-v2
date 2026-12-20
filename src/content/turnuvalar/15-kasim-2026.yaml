@@ -1,0 +1,302 @@
+title: 15 Kasım 2026 Valorant Turnuvası
+date: "2026-11-15"
+time: "13:00"
+status: Tamamlandı
+game: Valorant
+description: Deathmatch elemeleri, 5v5 final sonuçları ve etkinlik galerisi.
+mvp:
+  name: Jeanne
+  image: /turnuvalar/15-kasim-2026/mvp.png
+  kills: 27
+  deaths: 16
+leaderboard:
+  rule: 5v5 finali · Öldürme sayısına göre, eşitlikte daha az ölüm önde.
+  entries:
+    - name: Jeanne
+      k: 27
+      d: 16
+      a: 3
+    - name: 45ayakmuq
+      k: 27
+      d: 20
+      a: 5
+    - name: ROLX
+      k: 21
+      d: 18
+      a: 5
+    - name: Chichii
+      k: 21
+      d: 18
+      a: 2
+    - name: Hawkeye
+      k: 20
+      d: 19
+      a: 8
+    - name: HasanSabb4H
+      k: 20
+      d: 20
+      a: 5
+    - name: blx Mahmut
+      k: 18
+      d: 18
+      a: 6
+    - name: ezra
+      k: 11
+      d: 16
+      a: 8
+    - name: THOOR
+      k: 10
+      d: 17
+      a: 10
+    - name: DANAVAR
+      k: 6
+      d: 19
+      a: 2
+bracket:
+  intro: Deathmatch elemelerinden 5v5 Büyük Final'e uzanan hayatta kalma mücadelesi.
+  groups:
+    - name: "DEATHMATCH: GRUP 1"
+      players:
+        - name: Jeanne
+          k: 40
+          d: 20
+          a: 6
+        - name: ezra
+          k: 30
+          d: 21
+          a: 3
+        - name: ROLX
+          k: 29
+          d: 21
+          a: 7
+        - name: Hawkeye
+          k: 28
+          d: 21
+          a: 5
+        - name: DANAVAR
+          k: 26
+          d: 23
+          a: 8
+        - name: THOOR
+          k: 21
+          d: 23
+          a: 7
+        - name: etlikreep
+          k: 19
+          d: 23
+          a: 10
+        - name: DeathRayzer JR
+          k: 15
+          d: 27
+          a: 8
+        - name: adem1234
+          k: 14
+          d: 27
+          a: 3
+        - name: AHLOWXXVCB
+          k: 13
+          d: 29
+          a: 7
+    - name: "DEATHMATCH: GRUP 2"
+      players:
+        - name: HasanSabb4H
+          k: 40
+          d: 28
+          a: 5
+        - name: 45ayakmuq
+          k: 39
+          d: 22
+          a: 7
+        - name: THOOR
+          k: 34
+          d: 21
+          a: 8
+        - name: blx Mahmut
+          k: 34
+          d: 24
+          a: 7
+        - name: Chichii
+          k: 33
+          d: 25
+          a: 6
+        - name: ajmmsttarr
+          k: 26
+          d: 27
+          a: 11
+        - name: THATSMYJASON
+          k: 20
+          d: 36
+          a: 15
+        - name: egemen31
+          k: 14
+          d: 31
+          a: 10
+        - name: omurbolizan
+          k: 13
+          d: 30
+          a: 9
+        - name: iys67
+          k: 13
+          d: 22
+          a: 8
+  finalists:
+    - name: GRUP 1 FİNALİSTLERİ
+      players:
+        - Jeanne
+        - ezra
+        - ROLX
+        - Hawkeye
+        - DANAVAR
+    - name: GRUP 2 FİNALİSTLERİ
+      players:
+        - HasanSabb4H
+        - 45ayakmuq
+        - THOOR
+        - blx Mahmut
+        - Chichii
+  final:
+    name: BÜYÜK FİNAL (5v5)
+    teams:
+      - label: ŞAMPİYON TAKIM
+        players:
+          - name: 45ayakmuq
+            k: 27
+            d: 20
+            a: 5
+          - name: Jeanne
+            k: 27
+            d: 16
+            a: 3
+          - name: Chichii
+            k: 21
+            d: 18
+            a: 2
+          - name: ezra
+            k: 11
+            d: 16
+            a: 8
+          - name: DANAVAR
+            k: 6
+            d: 19
+            a: 2
+      - label: 2. TAKIM
+        players:
+          - name: ROLX
+            k: 21
+            d: 18
+            a: 5
+          - name: Hawkeye
+            k: 20
+            d: 19
+            a: 8
+          - name: HasanSabb4H
+            k: 20
+            d: 20
+            a: 5
+          - name: blx Mahmut
+            k: 18
+            d: 18
+            a: 6
+          - name: THOOR
+            k: 10
+            d: 17
+            a: 10
+finalStats:
+  title: 5v5 FİNAL İSTATİSTİKLERİ
+  teams:
+    - label: Şampiyon takım
+      players:
+        - name: 45ayakmuq
+          k: 27
+          d: 20
+          a: 5
+          firstBlood: 4
+          plants: 0
+          defuses: 0
+        - name: Jeanne
+          k: 27
+          d: 16
+          a: 3
+          firstBlood: 3
+          plants: 0
+          defuses: 1
+        - name: Chichii
+          k: 21
+          d: 18
+          a: 2
+          firstBlood: 3
+          plants: 0
+          defuses: 3
+        - name: ezra
+          k: 11
+          d: 16
+          a: 8
+          firstBlood: 1
+          plants: 12
+          defuses: 0
+        - name: DANAVAR
+          k: 6
+          d: 19
+          a: 2
+          firstBlood: 1
+          plants: 0
+          defuses: 0
+    - label: İkinci takım
+      players:
+        - name: ROLX
+          k: 21
+          d: 18
+          a: 5
+          firstBlood: 5
+          plants: 1
+          defuses: 1
+        - name: Hawkeye
+          k: 20
+          d: 19
+          a: 8
+          firstBlood: 0
+          plants: 1
+          defuses: 0
+        - name: HasanSabb4H
+          k: 20
+          d: 20
+          a: 5
+          firstBlood: 5
+          plants: 4
+          defuses: 0
+        - name: blx Mahmut
+          k: 18
+          d: 18
+          a: 6
+          firstBlood: 1
+          plants: 1
+          defuses: 1
+        - name: THOOR
+          k: 10
+          d: 17
+          a: 10
+          firstBlood: 1
+          plants: 2
+          defuses: 3
+media:
+  - type: image
+    src: /turnuvalar/15-kasim-2026/galeri/2.jpeg
+    alt: Turnuva fotoğrafı 1
+  - type: image
+    src: /turnuvalar/15-kasim-2026/galeri/3.jpeg
+    alt: Turnuva fotoğrafı 2
+  - type: image
+    src: /turnuvalar/15-kasim-2026/galeri/4.jpeg
+    alt: Turnuva fotoğrafı 3
+  - type: image
+    src: /turnuvalar/15-kasim-2026/galeri/5.jpeg
+    alt: Turnuva fotoğrafı 4
+  - type: image
+    src: /turnuvalar/15-kasim-2026/galeri/6.jpeg
+    alt: Turnuva fotoğrafı 5
+  - type: image
+    src: /turnuvalar/15-kasim-2026/galeri/7.jpeg
+    alt: Turnuva fotoğrafı 6
+  - type: video
+    src: /turnuvalar/15-kasim-2026/galeri/1.mp4
+    alt: Turnuva videosu
