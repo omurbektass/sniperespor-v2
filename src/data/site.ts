@@ -11,6 +11,9 @@ export const site = {
   hours: 'Her gün 09:00 – 01:00',
   hoursNote: 'Resmi ve dini bayramlar dahil açık',
   instagram: 'https://www.instagram.com/sniperinternet/',
+  instagramHandle: '@sniperinternet',
+  /** Turnuva duyurularının paylaşıldığı WhatsApp grubu. */
+  whatsappGroup: 'https://chat.whatsapp.com/JH78La7YmeoLPZikssWB4N',
   openingHoursSpec: 'Mo-Su 09:00-01:00',
   // Test adresi Google'da eski siteyle yarışmasın. Domain taşınınca false yap.
   searchHidden: true,

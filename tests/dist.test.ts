@@ -99,6 +99,17 @@ describe('sistemler, turnuvalar, galeri, iletişim', () => {
     const h = html('index.html');
     expect(h).toMatch(/<button class="pause[^"]*"[^>]*aria-pressed="false"[^>]*aria-label="Slaytları durdur"/);
   });
+  it('turnuva kartı eski sitenin fotoğrafını kullanır, altında bilgi paneli ve iki bağlantı var', () => {
+    const h = html('index.html');
+    const ts = h.indexOf('<section id="turnuvalar"');
+    const sec = h.slice(ts, h.indexOf('</section>', ts));
+    expect(sec).toMatch(/class="arena-bg"[^>]*src="\/sniperespor-v2\/turnuvalar\/15-kasim-2026\/galeri\/large\/4\.webp"|src="\/sniperespor-v2\/turnuvalar\/15-kasim-2026\/galeri\/large\/4\.webp"[^>]*class="arena-bg"/);
+    expect(sec.indexOf('class="drawer')).toBeGreaterThan(sec.indexOf('class="arena'));
+    expect(sec).toContain('her ay en az bir turnuva');
+    expect(sec).toContain('katılım tamamen ücretsizdir');
+    expect(sec).toContain('href="https://www.instagram.com/sniperinternet/"');
+    expect(sec).toContain('href="https://chat.whatsapp.com/JH78La7YmeoLPZikssWB4N"');
+  });
   it('ana sayfada turnuvalar tek tanıtım kartı: arşive buton ve turnuva biletleri', () => {
     const h = html('index.html');
     const ts = h.indexOf('<section id="turnuvalar"');
