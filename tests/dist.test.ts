@@ -33,6 +33,10 @@ describe('temel düzen', () => {
     expect(g).toContain('src="/sniperespor-v2/logo-800.webp"');
     expect(g).not.toContain('class="scope"');
     expect(fs.statSync('public/logo-800.webp').size).toBeLessThan(200_000);
+    expect(h).toContain('<link rel="icon" type="image/png" sizes="48x48" href="/sniperespor-v2/favicon.png"');
+    expect(h).toContain('href="/sniperespor-v2/apple-touch-icon.png"');
+    expect(h).not.toContain('favicon.svg');
+    expect(fs.statSync('public/favicon.png').size).toBeLessThan(15_000);
   });
   it('ana sayfa başlığı Türkçe, atlama bağlantısı ve main hedefi var', () => {
     const h = html('index.html');
