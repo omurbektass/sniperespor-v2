@@ -29,7 +29,9 @@ describe('temel düzen', () => {
       expect(html(f), f).toMatch(/<a class="logo[^"]*"[^>]*>\s*<img class="logo-mark[^"]*" src="\/sniperespor-v2\/logo-96\.webp"/);
     const h = html('index.html');
     const g = h.slice(h.indexOf('<section id="giris"'), h.indexOf('</section>', h.indexOf('<section id="giris"')));
-    expect(g).toMatch(/class="emblem[^"]*" aria-hidden="true"/);
+    expect(g).toMatch(/<h1 class="emblem[^"]*"[^>]*>\s*<span class="sr-only"[^>]*>Sniper Espor Merkezi<\/span>/);
+    expect(g).not.toContain('title-main');
+    expect(g).not.toContain('ESPOR MERKEZİ</span>');
     expect(g).toContain('src="/sniperespor-v2/logo-800.webp"');
     expect(g).not.toContain('class="scope"');
     expect(fs.statSync('public/logo-800.webp').size).toBeLessThan(200_000);

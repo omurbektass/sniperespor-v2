@@ -41,29 +41,30 @@ const total = String(games.length).padStart(2, '0');
   </div>
 
   <div class="hero-center container">
-    <div class="emblem" aria-hidden="true">
-      <svg class="emblem-ring emblem-ring--outer" viewBox="0 0 200 200">
+    <h1 class="emblem" style={`--logo:url(${withBase('/logo-800.webp')})`}>
+      <span class="sr-only">Sniper Espor Merkezi</span>
+      <span class="emblem-ping" aria-hidden="true"></span>
+      <svg class="emblem-ring emblem-ring--outer" viewBox="0 0 200 200" aria-hidden="true">
         <defs>
           <linearGradient id="emblem-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#ff3e3e" /><stop offset="1" stop-color="#ff6b00" />
           </linearGradient>
         </defs>
         <circle cx="100" cy="100" r="96" class="er-ticks" />
-        <path d="M100 2v22M100 176v22M2 100h22M176 100h22" class="er-cross" />
+        <path d="M100 0v18M100 182v18M0 100h18M182 100h18" class="er-cross" />
         <path d="M30 30 a99 99 0 0 1 40 -22" class="er-arc" />
         <path d="M170 170 a99 99 0 0 1 -40 22" class="er-arc" />
       </svg>
-      <svg class="emblem-ring emblem-ring--inner" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="84" class="er-thin" />
-        <circle cx="100" cy="100" r="84" class="er-sweep" pathLength="100" />
+      <svg class="emblem-ring emblem-ring--inner" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" class="er-thin" />
+        <circle cx="100" cy="100" r="88" class="er-sweep" pathLength="100" />
       </svg>
-      <img class="emblem-logo" src={withBase('/logo-800.webp')} alt="" width="804" height="800" decoding="async" fetchpriority="low" />
-    </div>
-    <p class="kicker">Sancaktepe · İstanbul</p>
-    <h1 class="title">
-      <span class="title-main" data-text="SNIPER">SNIPER</span>
-      <span class="title-sub">ESPOR MERKEZİ</span>
+      <span class="emblem-art" aria-hidden="true">
+        <img class="emblem-logo" src={withBase('/logo-800.webp')} alt="" width="804" height="800" decoding="async" fetchpriority="high" />
+        <span class="emblem-shine"></span>
+      </span>
     </h1>
+    <p class="kicker">Sancaktepe · İstanbul</p>
     <p class="intro">
       Sancaktepe'nin espor merkezi. Yüksek Hz monitörler, güçlü sistemler, direksiyon seti ve turnuvalar.
       <span class="intro-hours">{site.hours} · Bayramlarda da açık</span>
@@ -196,73 +197,70 @@ const total = String(games.length).padStart(2, '0');
     position: relative;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
-    padding: 4.5rem 0 9rem;
+    padding: 1.5rem 0 6.5rem;
   }
-  /* Kafe logosu ve etrafında dönen dürbün çizgileri (videoyu kapatmasın diye yarı saydam) */
+  /* Kafe logosu girişin merkezinde: etrafında dönen dürbün halkaları, parıltı ve süzülme */
   .emblem {
-    position: absolute; top: 50%; left: 50%; z-index: -1;
-    width: min(80vw, 540px); aspect-ratio: 1;
-    translate: -50% -56%; pointer-events: none;
+    position: relative; margin: 0;
+    width: clamp(190px, 36vh, 330px); aspect-ratio: 1;
+    display: grid; place-items: center;
+    animation: emblem-in 1.1s cubic-bezier(.2, .7, .2, 1) .1s both;
   }
-  .emblem-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; overflow: visible; }
-  .emblem-ring--outer { animation: scope-spin 40s linear infinite; opacity: .55; }
-  .emblem-ring--inner { inset: 7%; width: 86%; height: 86%; animation: scope-spin 26s linear infinite reverse; opacity: .6; }
-  .er-ticks { stroke: url(#emblem-grad); stroke-width: 1.4; stroke-dasharray: 1.2 4.8; }
-  .er-cross { stroke: url(#emblem-grad); stroke-width: 1.2; stroke-linecap: round; }
-  .er-arc { stroke: #ff6b00; stroke-width: 2; stroke-linecap: round; }
-  .er-thin { stroke: rgba(255, 255, 255, .14); stroke-width: .5; }
+  .emblem-ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; overflow: visible; pointer-events: none; }
+  .emblem-ring--outer { animation: scope-spin 40s linear infinite; opacity: .75; }
+  .emblem-ring--inner { animation: scope-spin 24s linear infinite reverse; opacity: .8; }
+  .er-ticks { stroke: url(#emblem-grad); stroke-width: 1.3; stroke-dasharray: 1.2 4.8; }
+  .er-cross { stroke: url(#emblem-grad); stroke-width: 1.3; stroke-linecap: round; }
+  .er-arc { stroke: #ff6b00; stroke-width: 2.2; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(255, 107, 0, .9)); }
+  .er-thin { stroke: rgba(255, 255, 255, .16); stroke-width: .6; }
   .er-sweep {
-    stroke: url(#emblem-grad); stroke-width: 1.6; stroke-linecap: round;
-    stroke-dasharray: 18 82; filter: drop-shadow(0 0 4px rgba(255, 107, 0, .8));
+    stroke: url(#emblem-grad); stroke-width: 1.8; stroke-linecap: round;
+    stroke-dasharray: 16 84; filter: drop-shadow(0 0 4px rgba(255, 107, 0, .9));
+  }
+  /* Logodan dışa yayılan nabız halkası */
+  .emblem-ping {
+    position: absolute; inset: 20%; border-radius: 50%;
+    border: 1.5px solid rgba(255, 107, 0, .7);
+    animation: emblem-ping 3.6s cubic-bezier(.2, .7, .2, 1) 1.2s infinite;
+    opacity: 0;
+  }
+  .emblem-art {
+    position: relative; width: 66%; aspect-ratio: 804 / 800;
+    animation: emblem-float 6s ease-in-out 1.2s infinite;
   }
   .emblem-logo {
-    position: absolute; left: 50%; top: 50%; width: 60%; height: auto;
-    translate: -50% -50%; opacity: .3;
-    filter: drop-shadow(0 0 24px rgba(255, 107, 0, .35));
-    animation: emblem-breathe 6s ease-in-out infinite;
+    width: 100%; height: 100%; display: block;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .7)) drop-shadow(0 0 22px rgba(255, 107, 0, .35));
+    animation: emblem-glow 4s ease-in-out 1.2s infinite;
   }
-  @keyframes emblem-breathe {
-    0%, 100% { opacity: .24; scale: 1; filter: drop-shadow(0 0 18px rgba(255, 107, 0, .25)); }
-    50% { opacity: .34; scale: 1.04; filter: drop-shadow(0 0 34px rgba(255, 62, 62, .5)); }
+  /* Logonun şekline maskelenmiş ışık şeridi */
+  .emblem-shine {
+    position: absolute; inset: 0; pointer-events: none;
+    -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+    background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 48%, rgba(255, 210, 120, .35) 52%, transparent 65%) 0 0 / 300% 100% no-repeat;
+    background-position: 120% 0; mix-blend-mode: screen;
+    animation: emblem-shine 5.5s ease-in-out 1.6s infinite;
   }
+  @keyframes emblem-in { from { opacity: 0; scale: .7; rotate: -8deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+  @keyframes emblem-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes emblem-glow {
+    0%, 100% { filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .7)) drop-shadow(0 0 18px rgba(255, 107, 0, .3)); }
+    50% { filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .7)) drop-shadow(0 0 36px rgba(255, 62, 62, .6)); }
+  }
+  @keyframes emblem-shine { 0%, 55% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+  @keyframes emblem-ping { 0% { opacity: .8; scale: .9; } 100% { opacity: 0; scale: 1.7; } }
   @keyframes scope-spin { to { rotate: 360deg; } }
-  /* Logonun önündeki yazılar okunaklı kalsın */
   .kicker, .intro, .intro-hours { text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 14px rgba(0,0,0,.85); }
   .kicker {
-    margin: 0 0 .8rem;
+    margin: 1.2rem 0 0;
     font-family: var(--font-head); font-weight: 600;
-    font-size: .8rem; letter-spacing: .35em; text-transform: uppercase;
+    font-size: .82rem; letter-spacing: .35em; padding-left: .35em; text-transform: uppercase;
     color: var(--orange);
-    animation: rise .8s ease .1s both;
-  }
-  .title { margin: 0; display: flex; flex-direction: column; align-items: center; line-height: .9; }
-  .title-main {
-    position: relative;
-    font-size: clamp(3.6rem, 15vw, 9.5rem);
-    font-weight: 700;
-    letter-spacing: .06em;
-    padding-left: .06em; /* harf aralığını ortala */
-    background: linear-gradient(100deg, #fff 0%, #fff 38%, var(--orange) 48%, var(--red) 55%, #fff 65%, #fff 100%);
-    background-size: 250% 100%;
-    background-position: 100% 0;
-    -webkit-background-clip: text; background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 28px rgba(255, 62, 62, .35));
-    animation: rise .9s cubic-bezier(.2, .7, .2, 1) .2s both, shine 6s ease-in-out 1.4s infinite;
-  }
-  @keyframes shine { 0%, 60% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
-  .title-sub {
-    margin-top: .5rem;
-    font-size: clamp(.95rem, 3.4vw, 1.6rem);
-    font-weight: 600;
-    letter-spacing: .5em;
-    padding-left: .5em;
-    color: var(--text);
-    animation: track 1.2s cubic-bezier(.2, .7, .2, 1) .45s both;
+    animation: rise .8s ease .55s both;
   }
   .intro {
     max-width: 36rem;
-    margin: 1.4rem auto 0;
+    margin: .7rem auto 0;
     color: #d6d6de;
     font-size: clamp(.98rem, 2.2vw, 1.12rem);
     animation: rise .8s ease .7s both;
@@ -271,7 +269,6 @@ const total = String(games.length).padStart(2, '0');
   .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.8rem; animation: rise .8s ease .85s both; }
   .cta .btn-ghost { backdrop-filter: blur(6px); background: rgba(0, 0, 0, .3); }
   @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-  @keyframes track { from { opacity: 0; letter-spacing: 1.1em; } to { opacity: 1; letter-spacing: .5em; } }
 
   /* ---------- Kontroller ---------- */
   .hero-controls {
@@ -321,13 +318,12 @@ const total = String(games.length).padStart(2, '0');
     .slide-cap { bottom: 5.4rem; }
   }
   @media (max-width: 599px) {
-    .hero-center { padding: 2.5rem 0 8.5rem; }
+    .hero-center { padding: 1.5rem 0 8.5rem; }
+    .emblem { width: min(72vw, 280px); }
     .slide-cap { bottom: 5.3rem; column-gap: .6rem; }
     .slide-num { font-size: 1.9rem; }
     .fx-bar--top { height: 3vh; }
     .kicker { font-size: .7rem; letter-spacing: .28em; }
-    .title-sub { letter-spacing: .32em; padding-left: .32em; animation-name: track-sm; }
-    @keyframes track-sm { from { opacity: 0; letter-spacing: .8em; } to { opacity: 1; letter-spacing: .32em; } }
     .cta .btn { padding: .8rem 1.3rem; }
     .hero-controls { padding-right: 4.5rem; gap: .8rem; }
   }
