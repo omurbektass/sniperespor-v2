@@ -25,7 +25,7 @@ describe('sabit veri', () => {
     expect(games).toHaveLength(12);
     expect(new Set(games.map(g => g.slug)).size).toBe(games.length);
     expect(heroGames().map(g => g.slug)).toEqual(['valorant','lol','cs2','wolfteam','assetto-corsa']);
-    expect(heroGames().every(g => g.clip)).toBe(true);
+    expect(games.every(g => g.clip === `/oyunlar/${g.slug}` && g.cover === `/oyunlar/kapak/${g.slug}.webp`)).toBe(true);
   });
   it('fiyatlar', () => {
     expect(systems.map(s => [s.id, s.price])).toEqual([['platinum',85],['gold',80],['direksiyon',200]]);

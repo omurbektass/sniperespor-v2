@@ -63,16 +63,17 @@ describe('turnuva verisi', () => {
 });
 
 describe('oyun medyası', () => {
-  it('her oyunun görseli, giriş oyunlarının klibi var ve küçük', () => {
-    for (const g of games) expect(fs.existsSync(`public/oyunlar/${g.slug}.webp`)).toBe(true);
-    for (const g of heroGames()) for (const ext of ['mp4', 'webm']) {
-      const f = `public/oyunlar/${g.slug}.${ext}`;
-      expect(fs.existsSync(f)).toBe(true);
-      expect(fs.statSync(f).size).toBeLessThan(3_000_000);
+  it('her oyunun giriş görseli, kapak fotoğrafı ve hover klibi var, hepsi hafif', () => {
+    for (const g of games) {
+      expect(fs.existsSync(`public/oyunlar/${g.slug}.webp`), g.slug).toBe(true);
+      const cover = `public/oyunlar/kapak/${g.slug}.webp`;
+      expect(fs.existsSync(cover), cover).toBe(true);
+      expect(fs.statSync(cover).size).toBeLessThan(150_000);
+      for (const ext of ['mp4', 'webm']) {
+        const f = `public/oyunlar/${g.slug}.${ext}`;
+        expect(fs.existsSync(f), f).toBe(true);
+        expect(fs.statSync(f).size).toBeLessThan(3_000_000);
+      }
     }
-  });
-  it('giriş dışı oyunların klibi yok (yavaş bağlantı)', () => {
-    for (const g of games.filter((x) => !x.heroOrder))
-      for (const ext of ['mp4', 'webm']) expect(fs.existsSync(`public/oyunlar/${g.slug}.${ext}`), `${g.slug}.${ext}`).toBe(false);
   });
 });

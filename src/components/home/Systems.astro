@@ -27,7 +27,7 @@ const ticker = `HER GÜN AÇIĞIZ · ${hoursTime} · RESMİ VE DİNİ BAYRAMLAR 
               <ul class="sys-racing-list">
                 {racing.map((g) => (
                   <li style={`--accent:${g.accent}`}>
-                    <img src={withBase(g.image)} alt="" loading="lazy" decoding="async" width="72" height="96" />
+                    <img src={withBase(g.cover)} alt="" loading="lazy" decoding="async" width="72" height="108" />
                     <span>{g.name}</span>
                   </li>
                 ))}
@@ -90,7 +90,7 @@ const ticker = `HER GÜN AÇIĞIZ · ${hoursTime} · RESMİ VE DİNİ BAYRAMLAR 
   .sys-racing-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
   .sys-racing-list li { display: grid; gap: .3rem; text-align: center; font-size: .7rem; line-height: 1.2; color: var(--muted); }
   .sys-racing-list img {
-    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px;
+    width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px;
     background: color-mix(in srgb, var(--accent) 35%, #111);
     border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
     transition: transform .3s, box-shadow .3s;

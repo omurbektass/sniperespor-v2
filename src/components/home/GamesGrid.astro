@@ -1,19 +1,26 @@
 ---
 import { games } from '../../data/games';
 import GameCard from './GameCard.astro';
+import { site } from '../../data/site';
+import { whatsappUrl } from '../../lib/whatsapp';
 ---
 <section id="oyunlar" class="section games" aria-labelledby="oyunlar-baslik">
   <div class="container">
-    <h2 id="oyunlar-baslik" class="section-title reveal">OYUNLARIMIZ</h2>
-    <p class="games-sub reveal">Kafemizde en çok oynanan oyunlar</p>
+    <h2 id="oyunlar-baslik" class="section-title reveal">EN ÇOK TERCİH EDİLEN OYUNLAR</h2>
+    <p class="games-sub reveal">Kafemizde en çok oynanan oyunlardan bazıları. Bilgisayarlarımızda burada gördüklerinden <strong>çok daha fazla oyun</strong> yüklü.</p>
     <div class="games-grid">
       {games.map((g) => <GameCard game={g} />)}
+    </div>
+    <div class="games-more reveal">
+      <span class="games-more-plus" aria-hidden="true">+</span>
+      <p><strong>Ve çok daha fazlası.</strong> Bu liste sadece en çok oynananlar. Aradığın oyun yoksa bize sor, yüklü mü bakalım.</p>
+      <a class="btn btn-ghost" href={whatsappUrl(site.phoneIntl, 'Merhaba, şu oyun sizde var mı: ')} target="_blank" rel="noopener">WhatsApp'tan sor</a>
     </div>
   </div>
 </section>
 
 <script>
-  // Klibi olan kartlarda, yalnızca fareli cihazlarda hover/odakta klip oynar.
+  // Her kartta, yalnızca fareli cihazlarda hover/odakta klip oynar.
   // Kaynaklar ilk hover'da atanır: sayfa açılışında video inmez.
   const hover = window.matchMedia('(hover: hover)');
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
@@ -42,7 +49,22 @@ import GameCard from './GameCard.astro';
 <style>
   .games { position: relative; }
   .games .section-title { margin-bottom: .6rem; letter-spacing: .08em; }
-  .games-sub { text-align: center; color: var(--muted); margin: 0 0 2.2rem; }
+  .games-sub { text-align: center; color: var(--muted); margin: 0 auto 2.2rem; max-width: 60ch; }
+  .games-sub strong { color: var(--text); }
+  .games-more {
+    margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.4rem;
+    padding: 1.2rem 1.6rem; border-radius: 14px; text-align: center;
+    background: linear-gradient(90deg, rgba(255,62,62,.12), rgba(255,107,0,.06));
+    border: 1px dashed rgba(255,62,62,.45);
+  }
+  .games-more p { margin: 0; color: var(--muted); max-width: 52ch; }
+  .games-more strong { color: var(--text); }
+  .games-more-plus {
+    display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%;
+    background: var(--grad); font: 700 1.6rem/1 var(--font-head); color: #fff;
+    box-shadow: 0 0 24px rgba(255,62,62,.45); animation: more-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes more-pulse { 50% { transform: scale(1.12); box-shadow: 0 0 36px rgba(255,62,62,.7); } }
   .games-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

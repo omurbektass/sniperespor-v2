@@ -18,20 +18,18 @@ const particles = Array.from({ length: counts[game.effect] }, (_, i) => i);
   <div class="gc-media">
     <img
       class="gc-img"
-      src={withBase(game.image)}
+      src={withBase(game.cover)}
       alt={game.name}
       loading="lazy"
       decoding="async"
-      width="480"
-      height="640"
+      width="600"
+      height="900"
       onload="this.classList.add('is-loaded')"
     />
-    {game.clip && (
-      <video class="gc-video" muted playsinline loop preload="none" poster={withBase(game.image)} aria-hidden="true" tabindex="-1" disablepictureinpicture>
-        <source data-src={withBase(`${game.clip}.webm`)} type="video/webm" />
-        <source data-src={withBase(`${game.clip}.mp4`)} type="video/mp4" />
-      </video>
-    )}
+    <video class="gc-video" muted playsinline loop preload="none" poster={withBase(game.cover)} aria-hidden="true" tabindex="-1" disablepictureinpicture>
+      <source data-src={withBase(`${game.clip}.webm`)} type="video/webm" />
+      <source data-src={withBase(`${game.clip}.mp4`)} type="video/mp4" />
+    </video>
   </div>
   <div class={`gc-fx fx-${game.effect}`} aria-hidden="true">
     {particles.map((i) => <i style={`--i:${i}`}></i>)}
@@ -46,7 +44,7 @@ const particles = Array.from({ length: counts[game.effect] }, (_, i) => i);
   .game-card {
     position: relative;
     isolation: isolate;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 2 / 3; /* resmi kapak oranı */
     border-radius: 14px;
     overflow: hidden;
     background: var(--card);
@@ -80,12 +78,13 @@ const particles = Array.from({ length: counts[game.effect] }, (_, i) => i);
     color: transparent; /* alt metin görsel üzerinde çirkin görünmesin */
   }
   .gc-img { animation: gc-kenburns 12s ease-in-out infinite alternate; }
-  .game-card:nth-child(3n + 2) .gc-img { animation-delay: -4s; transform-origin: 30% 40%; }
-  .game-card:nth-child(3n) .gc-img { animation-delay: -8s; transform-origin: 70% 60%; }
+  .game-card:nth-child(3n + 2) .gc-img { animation-delay: -4s; }
+  .game-card:nth-child(3n) .gc-img { animation-delay: -8s; }
   /* JS varken görsel yüklenene dek gizli: 404'te kırık görsel simgesi yerine degrade kalır. */
   :global(html.js) .gc-img:not(.is-loaded) { opacity: 0; }
   .gc-img { transition: opacity .5s ease; }
-  @keyframes gc-kenburns { from { transform: scale(1); } to { transform: scale(1.15); } }
+  /* Kapaktaki oyun adı kesilmesin diye hafif yakınlaşma */
+  @keyframes gc-kenburns { from { transform: scale(1); } to { transform: scale(1.05); } }
 
   .gc-video { opacity: 0; transition: opacity .4s ease; background: transparent; }
   .gc-video.is-playing { opacity: 1; }

@@ -6,13 +6,17 @@ export type Game = {
   effect: Effect;
   /** Vurgu rengi: görsel yüklenmese bile kart/slayt bu renkte degrade gösterir. */
   accent: string;
+  /** Giriş slaytı görseli (fragmandan kare, yatay). */
   image: string;
-  clip?: string;
+  /** Oyunun resmi kapak fotoğrafı (dikey 2:3), kartlarda kullanılır. */
+  cover: string;
+  /** Uzantısız klip yolu (.webm/.mp4): girişte ve kart üzerine gelince oynar. */
+  clip: string;
   heroOrder?: number;
   racing?: boolean;
 };
 
-type Row = Omit<Game, 'image' | 'clip'>;
+type Row = Omit<Game, 'image' | 'cover' | 'clip'>;
 
 const rows: Row[] = [
   { slug: 'valorant', name: 'Valorant', category: 'FPS', effect: 'sparks', accent: '#ff4655', heroOrder: 1 },
@@ -32,7 +36,8 @@ const rows: Row[] = [
 export const games: Game[] = rows.map((g) => ({
   ...g,
   image: `/oyunlar/${g.slug}.webp`,
-  ...(g.heroOrder ? { clip: `/oyunlar/${g.slug}` } : {}),
+  cover: `/oyunlar/kapak/${g.slug}.webp`,
+  clip: `/oyunlar/${g.slug}`,
 }));
 
 export function heroGames(): Game[] {

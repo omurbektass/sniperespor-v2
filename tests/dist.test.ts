@@ -74,15 +74,17 @@ describe('oyunlarımız', () => {
     const start = h.indexOf('<section id="oyunlar"');
     expect(start).toBeGreaterThan(-1);
     const sec = h.slice(start, h.indexOf('</section>', start));
-    expect(sec).toContain('OYUNLARIMIZ');
-    expect(sec).toContain('Kafemizde en çok oynanan oyunlar');
+    expect(sec).toContain('EN ÇOK TERCİH EDİLEN OYUNLAR');
+    expect(sec).not.toContain('>OYUNLARIMIZ<');
+    expect(sec).toContain('çok daha fazla oyun');
+    expect(sec).toMatch(/class="games-more[^"]*"[\s\S]*https:\/\/wa\.me\/905393314983/);
     for (const e of ['sparks', 'cubes', 'speed', 'glow']) expect(sec).toContain(`data-effect="${e}"`);
     const imgs = sec.match(/<img[^>]*>/g) ?? [];
     expect(imgs).toHaveLength(12);
-    for (const i of imgs) { expect(i).toContain('loading="lazy"'); expect(i).toMatch(/src="\/sniperespor-v2\/oyunlar\/[a-z0-9-]+\.webp"/); }
+    for (const i of imgs) { expect(i).toContain('loading="lazy"'); expect(i).toMatch(/src="\/sniperespor-v2\/oyunlar\/kapak\/[a-z0-9-]+\.webp"/); }
     const videos = sec.match(/<video[^>]*>/g) ?? [];
-    expect(videos).toHaveLength(5);
-    for (const v of videos) { expect(v).toContain('preload="none"'); expect(v).toContain('muted'); expect(v).toContain('poster="/sniperespor-v2/oyunlar/'); }
+    expect(videos).toHaveLength(12);
+    for (const v of videos) { expect(v).toContain('preload="none"'); expect(v).toContain('muted'); expect(v).toContain('poster="/sniperespor-v2/oyunlar/kapak/'); }
     for (const s of sec.match(/<source[^>]*>/g) ?? []) expect(s).not.toMatch(/\ssrc=/);
   });
 });
