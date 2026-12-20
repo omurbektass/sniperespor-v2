@@ -24,6 +24,16 @@ describe('temel düzen', () => {
       expect(html(f), f).toContain('<meta name="robots" content="noindex"');
     }
   });
+  it('kafe logosu: başlıkta ve girişte dürbün çizgileriyle', () => {
+    for (const f of ['index.html', 'turnuvalar/index.html', '404.html'])
+      expect(html(f), f).toMatch(/<a class="logo[^"]*"[^>]*>\s*<img class="logo-mark[^"]*" src="\/sniperespor-v2\/logo-96\.webp"/);
+    const h = html('index.html');
+    const g = h.slice(h.indexOf('<section id="giris"'), h.indexOf('</section>', h.indexOf('<section id="giris"')));
+    expect(g).toMatch(/class="emblem[^"]*" aria-hidden="true"/);
+    expect(g).toContain('src="/sniperespor-v2/logo-800.webp"');
+    expect(g).not.toContain('class="scope"');
+    expect(fs.statSync('public/logo-800.webp').size).toBeLessThan(200_000);
+  });
   it('ana sayfa başlığı Türkçe, atlama bağlantısı ve main hedefi var', () => {
     const h = html('index.html');
     expect(h).toMatch(/<title>[^<]*İnternet Kafe/);
