@@ -1,0 +1,24 @@
+{
+  "name": "sniperespor-v2",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "vitest run tests/lib.test.ts tests/content.test.ts",
+    "test:dist": "astro build && vitest run tests/dist.test.ts"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
