@@ -74,7 +74,7 @@ tests/
   lib.test.ts  content.test.ts  dist.test.ts
 ```
 
-Eski site kaynağı: `git clone --depth 1 https://github.com/OmurBektas/sniperespormerkezi-website "C:/Users/ççç/AppData/Local/Temp/claude/s/000587810018/scratchpad/repo"` (zaten klonlu; yoksa tekrar klonla). Aşağıda `OLD/` bu klasör demektir.
+Eski site kaynağı: `git clone --depth 1 https://github.com/OmurBektas/sniperespormerkezi-website "<eski-site-klonu>"` (zaten klonlu; yoksa tekrar klonla). Aşağıda `OLD/` bu klasör demektir.
 
 ---
 
