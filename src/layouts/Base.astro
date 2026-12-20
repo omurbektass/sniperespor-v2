@@ -32,7 +32,8 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#07070a" />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {(noindex || site.searchHidden) && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href={withBase('/favicon.png')} />
     <link rel="apple-touch-icon" href={withBase('/favicon.png')} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />

@@ -19,6 +19,11 @@ describe('temel düzen', () => {
     expect(h).toContain('<meta name="robots" content="noindex"');
     expect(h).not.toContain('rel="canonical"');
   });
+  it('test sitesi Google\'dan gizli: her sayfada noindex', () => {
+    for (const f of ['index.html', 'turnuvalar/index.html', 'turnuvalar/15-kasim-2026/index.html', 'turnuvalar/8-mart-2026/index.html']) {
+      expect(html(f), f).toContain('<meta name="robots" content="noindex"');
+    }
+  });
   it('ana sayfa başlığı Türkçe, atlama bağlantısı ve main hedefi var', () => {
     const h = html('index.html');
     expect(h).toMatch(/<title>[^<]*İnternet Kafe/);

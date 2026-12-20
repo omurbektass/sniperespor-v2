@@ -12,4 +12,6 @@ export const site = {
   hoursNote: 'Resmi ve dini bayramlar dahil açık',
   instagram: 'https://www.instagram.com/sniperinternet/',
   openingHoursSpec: 'Mo-Su 09:00-01:00',
+  // Test adresi Google'da eski siteyle yarışmasın. Domain taşınınca false yap.
+  searchHidden: true,
 } as const;
