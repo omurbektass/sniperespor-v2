@@ -1,7 +1,5 @@
 const items = document.querySelectorAll<HTMLElement>('.reveal');
-const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-if (reduce || !('IntersectionObserver' in window)) {
+if (!('IntersectionObserver' in window)) {
   items.forEach((el) => el.classList.add('is-in'));
 } else {
   const io = new IntersectionObserver(

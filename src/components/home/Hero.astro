@@ -74,6 +74,10 @@ const total = String(games.length).padStart(2, '0');
         ></button>
       ))}
     </div>
+    <button class="pause" type="button" aria-pressed="false" aria-label="Slaytları durdur">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
   </div>
   <a class="scroll-hint" href="#oyunlar" aria-label="Aşağı kaydır"><span></span></a>
 </section>
@@ -259,6 +263,15 @@ const total = String(games.length).padStart(2, '0');
     transition: width .35s ease, background .35s ease;
   }
   .dot:hover::before { background: rgba(255, 255, 255, .7); }
+  .pause {
+    width: 36px; height: 36px; flex: none; display: grid; place-items: center; padding: 0; cursor: pointer;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; color: #fff;
+    transition: background .25s, border-color .25s;
+  }
+  .pause:hover { background: rgba(255,62,62,.25); border-color: rgba(255,62,62,.6); }
+  .pause svg { width: 16px; height: 16px; fill: currentColor; }
+  .pause .i-play, .pause[aria-pressed='true'] .i-pause { display: none; }
+  .pause[aria-pressed='true'] .i-play { display: block; }
   .dot.is-active::before { width: 24px; background: var(--grad); }
 
   .scroll-hint {
@@ -285,10 +298,4 @@ const total = String(games.length).padStart(2, '0');
     .hero-controls { padding-right: 4.5rem; gap: .8rem; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .slide, .slide.is-active { transform: none; }
-    .slide.is-active .slide-video, .scope, .title-main, .scroll-hint span { animation: none; }
-    .title-main { background-position: 100% 0; }
-    .progress { visibility: hidden; }
-  }
 </style>

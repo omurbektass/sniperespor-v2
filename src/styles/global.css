@@ -96,13 +96,8 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 }
 @keyframes fx-spin { to { --gc-a: 360deg; } }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  html.js .reveal { opacity: 1; transform: none; }
-  .gc-fx i { animation: none !important; }
-  .fx-sparks, .fx-cubes, .fx-speed { display: none; }
-}
+/* Not: site sahibinin isteğiyle animasyonlar işletim sisteminin "hareketi azalt"
+   ayarından bağımsız çalışır. Giriş karuselinde durdur/oynat düğmesi vardır. */
 
 /* ---------- Lightbox (src/scripts/lightbox.ts; dialog body'ye eklenir) ---------- */
 html { scrollbar-gutter: stable; }

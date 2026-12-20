@@ -39,6 +39,8 @@ const isTour = path.startsWith(withBase('/turnuvalar'));
   .header { position: sticky; top: 0; z-index: 50; background: rgba(7,7,10,.85); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.07); }
   .header-in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; position: relative; }
   .nav { display: flex; gap: 1.6rem; }
+  /* Masaüstünde menü başlığın tam ortasında */
+  @media (min-width: 900px) { .nav { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); } }
   .nav a { color: var(--text); text-decoration: none; font-weight: 500; position: relative; padding: .3rem 0; }
   .nav a::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: linear-gradient(90deg, var(--red), var(--orange)); transition: width .25s; }
   .nav a:hover::after, .nav a:focus-visible::after { width: 100%; }

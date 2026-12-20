@@ -88,6 +88,24 @@ describe('oyunlarımız', () => {
 });
 
 describe('sistemler, turnuvalar, galeri, iletişim', () => {
+  it('sahip isteği: hareket her zaman açık, düzen ortalı, kartlar eşit', () => {
+    const css = fs.readdirSync('dist/_astro').filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync('dist/_astro/' + f, 'utf8')).join('\n') + html('index.html');
+    expect(css).not.toContain('prefers-reduced-motion');
+    expect(css).toMatch(/\.nav[^{]*\{[^}]*left:50%[^}]*translate\(-50%,\s*-50%\)/);
+    expect(css).toMatch(/\.copy[^{]*\{[^}]*text-align:center/);
+    expect(css).toMatch(/\.sys-grid[^{]*\{[^}]*align-items:stretch/);
+    const h = html('index.html');
+    expect(h).toMatch(/<button class="pause[^"]*"[^>]*aria-pressed="false"[^>]*aria-label="Slaytları durdur"/);
+  });
+  it('ana sayfada turnuvalar tek tanıtım kartı: arşive buton ve turnuva biletleri', () => {
+    const h = html('index.html');
+    const ts = h.indexOf('<section id="turnuvalar"');
+    const sec = h.slice(ts, h.indexOf('</section>', ts));
+    expect((sec.match(/class="arena[ "]/g) ?? []).length).toBe(1);
+    expect(sec).toMatch(/href="\/sniperespor-v2\/turnuvalar\/"[^>]*>Arşive gir/);
+    expect((sec.match(/class="ticket"/g) ?? []).length).toBe(2);
+    expect(sec).not.toContain('tour-card');
+  });
   it('fiyat, adres, saat JS olmadan HTML\'de', () => {
     const h = html('index.html');
     for (const s of ['85 TL','80 TL','200 TL','Moza R3','Osmangazi Mah. Polat Cad. No:10A-B','09:00 – 01:00','0539 331 49 83'])

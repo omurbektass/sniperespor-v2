@@ -44,7 +44,7 @@ const sizes = [
   if (root) {
     initLightbox(root);
     // Ken Burns yalnızca karo görünürken çalışır; ekran dışında duraklar.
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) e.target.classList.toggle('kb-on', e.isIntersecting);
       });
@@ -99,5 +99,4 @@ const sizes = [
   }
   .gal-item:hover .gal-zoom, .gal-item:focus-visible .gal-zoom { opacity: 1; transform: none; background: var(--red); }
   @media (hover: none) { .gal-zoom { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .gal-item img { animation: none !important; } }
 </style>

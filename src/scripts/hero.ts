@@ -1,6 +1,7 @@
 // Giriş bölümü: 7 sn'de bir oyun slaytı değişir. Süre, ilerleme çubuğunun CSS
-// animasyonuyla tutulur; böylece duraklatma (sekme gizli / bölüm ekran dışı)
-// çubuğu ve sayacı birlikte dondurur.
+// animasyonuyla tutulur; böylece duraklatma (sekme gizli / bölüm ekran dışı /
+// durdur düğmesi) çubuğu ve sayacı birlikte dondurur. Site sahibinin isteğiyle
+// işletim sisteminin "hareketi azalt" ayarına bakılmaz; durdur düğmesi vardır.
 
 const hero = document.getElementById('giris');
 
@@ -8,17 +9,16 @@ if (hero) {
   const slides = Array.from(hero.querySelectorAll<HTMLElement>('.slide'));
   const dots = Array.from(hero.querySelectorAll<HTMLButtonElement>('.dot'));
   const fill = hero.querySelector<HTMLElement>('.progress-fill');
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const pauseBtn = hero.querySelector<HTMLButtonElement>('.pause');
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   const saveData = conn?.saveData === true;
 
-  // Video sadece: hareket azaltılmamışsa, veri tasarrufu kapalıysa ve ekran ≥768px ise.
-  const videoAllowed = () => !reduce.matches && !saveData && window.innerWidth >= 768;
+  // Video sadece: veri tasarrufu kapalıysa ve ekran ≥768px ise.
+  const videoAllowed = () => !saveData && window.innerWidth >= 768;
 
   let current = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
   let visible = true;
-  let engaged = false; // fare üstünde veya klavye odağı içeride (WCAG 2.2.2)
+  let userPaused = false; // durdur düğmesi (WCAG 2.2.2)
 
   const videoOf = (i: number) => slides[i]?.querySelector<HTMLVideoElement>('video') ?? null;
 
@@ -33,7 +33,7 @@ if (hero) {
   }
 
   function syncVideos() {
-    const run = visible && !document.hidden && videoAllowed();
+    const run = visible && !document.hidden && !userPaused && videoAllowed();
     slides.forEach((_, i) => {
       const v = videoOf(i);
       if (!v) return;
@@ -49,13 +49,12 @@ if (hero) {
   function restartProgress() {
     if (!fill) return;
     fill.classList.remove('is-running');
-    if (reduce.matches) return;
     void fill.offsetWidth; // animasyonu baştan başlat
     fill.classList.add('is-running');
   }
 
   function updatePaused() {
-    hero!.classList.toggle('is-paused', !visible || document.hidden || engaged);
+    hero!.classList.toggle('is-paused', !visible || document.hidden || userPaused);
     syncVideos();
   }
 
@@ -76,8 +75,13 @@ if (hero) {
     syncVideos();
   }
 
-  fill?.addEventListener('animationend', () => {
-    if (!reduce.matches) go(current + 1);
+  fill?.addEventListener('animationend', () => go(current + 1));
+
+  pauseBtn?.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    pauseBtn.setAttribute('aria-label', userPaused ? 'Slaytları oynat' : 'Slaytları durdur');
+    updatePaused();
   });
 
   dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.index))));
@@ -97,17 +101,8 @@ if (hero) {
     ).observe(hero);
   }
 
-  hero.addEventListener('mouseenter', () => { engaged = true; updatePaused(); });
-  hero.addEventListener('mouseleave', () => { engaged = hero.matches(':focus-within'); updatePaused(); });
-  hero.addEventListener('focusin', () => { engaged = true; updatePaused(); });
-  hero.addEventListener('focusout', (e) => {
-    if (e.relatedTarget instanceof Node && hero.contains(e.relatedTarget)) return;
-    engaged = hero.matches(':hover');
-    updatePaused();
-  });
 
   document.addEventListener('visibilitychange', updatePaused);
-  reduce.addEventListener('change', () => { restartProgress(); syncVideos(); });
 
   let resizeTimer = 0;
   window.addEventListener('resize', () => {

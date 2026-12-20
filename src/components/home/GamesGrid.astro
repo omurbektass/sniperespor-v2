@@ -16,14 +16,13 @@ import GameCard from './GameCard.astro';
   // Klibi olan kartlarda, yalnızca fareli cihazlarda hover/odakta klip oynar.
   // Kaynaklar ilk hover'da atanır: sayfa açılışında video inmez.
   const hover = window.matchMedia('(hover: hover)');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
   document.querySelectorAll<HTMLElement>('#oyunlar .game-card').forEach((card) => {
     const v = card.querySelector<HTMLVideoElement>('.gc-video');
     if (!v) return;
     const start = () => {
-      if (!hover.matches || reduce.matches || saveData) return;
+      if (!hover.matches || saveData) return;
       if (!v.dataset.loaded) {
         v.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => { s.src = s.dataset.src!; });
         v.dataset.loaded = '1';
