@@ -15,6 +15,6 @@ export const site = {
   /** Turnuva duyurularının paylaşıldığı WhatsApp grubu. */
   whatsappGroup: 'https://chat.whatsapp.com/JH78La7YmeoLPZikssWB4N',
   openingHoursSpec: 'Mo-Su 09:00-01:00',
-  // Test adresi Google'da eski siteyle yarışmasın. Domain taşınınca false yap.
-  searchHidden: true,
+  // true yapılırsa site Google'dan gizlenir (her sayfaya noindex). Asıl domainde false.
+  searchHidden: false,
 } as const;

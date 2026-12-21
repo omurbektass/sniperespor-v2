@@ -3,8 +3,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://omurbektass.github.io',
-  base: '/sniperespor-v2/',
+  site: 'https://www.sniperespormerkezi.com',
+  base: '/',
   trailingSlash: 'always',
   integrations: [sitemap()],
 });

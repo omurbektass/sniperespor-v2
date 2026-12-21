@@ -19,29 +19,33 @@ describe('temel düzen', () => {
     expect(h).toContain('<meta name="robots" content="noindex"');
     expect(h).not.toContain('rel="canonical"');
   });
-  it('test sitesi Google\'dan gizli: her sayfada noindex', () => {
+  it('asıl domain: sayfalar Google\'a açık, canonical domainde, kök adreste', () => {
     for (const f of ['index.html', 'turnuvalar/index.html', 'turnuvalar/15-kasim-2026/index.html', 'turnuvalar/8-mart-2026/index.html']) {
-      expect(html(f), f).toContain('<meta name="robots" content="noindex"');
+      const h = html(f);
+      expect(h, f).not.toContain('name="robots" content="noindex"');
+      expect(h, f).toMatch(/rel="canonical" href="https:\/\/www\.sniperespormerkezi\.com\//);
+      expect(h, f).not.toContain('sniperespor-v2');
     }
+    expect(fs.readFileSync('dist/robots.txt', 'utf8')).toContain('Sitemap: https://www.sniperespormerkezi.com/sitemap-index.xml');
   });
   it('kafe logosu: başlıkta ve girişte dürbün çizgileriyle', () => {
     for (const f of ['index.html', 'turnuvalar/index.html', '404.html'])
-      expect(html(f), f).toMatch(/<a class="logo[^"]*"[^>]*>\s*<img class="logo-mark[^"]*" src="\/sniperespor-v2\/logo-96\.webp"/);
+      expect(html(f), f).toMatch(/<a class="logo[^"]*"[^>]*>\s*<img class="logo-mark[^"]*" src="\/logo-96\.webp"/);
     const h = html('index.html');
     const g = h.slice(h.indexOf('<section id="giris"'), h.indexOf('</section>', h.indexOf('<section id="giris"')));
     expect(g).toMatch(/<h1 class="emblem[^"]*"[^>]*>\s*<span class="sr-only"[^>]*>Sniper Espor Merkezi<\/span>/);
     expect(g).not.toContain('title-main');
     expect(g).not.toContain('ESPOR MERKEZİ</span>');
-    expect(g).toContain('src="/sniperespor-v2/logo-katman/kalkan.webp"');
+    expect(g).toContain('src="/logo-katman/kalkan.webp"');
     for (const part of ['sniper', 'tufek', 'internet-cafe', 'sancaktepe', 'yil']) {
-      expect(g).toContain(`src="/sniperespor-v2/logo-katman/${part}.webp"`);
+      expect(g).toContain(`src="/logo-katman/${part}.webp"`);
       expect(fs.statSync(`public/logo-katman/${part}.webp`).size).toBeLessThan(120_000);
     }
     expect(g).not.toContain('emblem-ring');
     expect(g).not.toContain('class="scope"');
     expect(fs.statSync('public/logo-800.webp').size).toBeLessThan(200_000);
-    expect(h).toContain('<link rel="icon" type="image/png" sizes="48x48" href="/sniperespor-v2/favicon.png"');
-    expect(h).toContain('href="/sniperespor-v2/apple-touch-icon.png"');
+    expect(h).toContain('<link rel="icon" type="image/png" sizes="48x48" href="/favicon.png"');
+    expect(h).toContain('href="/apple-touch-icon.png"');
     expect(h).not.toContain('favicon.svg');
     expect(fs.statSync('public/favicon.png').size).toBeLessThan(15_000);
   });
@@ -70,14 +74,14 @@ describe('giriş bölümü', () => {
     expect(videos).toHaveLength(5);
     for (const v of videos) {
       expect(v).toContain('preload="none"'); expect(v).toContain('muted');
-      expect(v).toContain('playsinline'); expect(v).toMatch(/\sloop[\s>]/); expect(v).toMatch(/poster="\/sniperespor-v2\/oyunlar\/[a-z0-9-]+\.webp"/);
+      expect(v).toContain('playsinline'); expect(v).toMatch(/\sloop[\s>]/); expect(v).toMatch(/poster="\/oyunlar\/[a-z0-9-]+\.webp"/);
     }
     // Video kaynakları sayfa açılışında inmemeli: sadece data-src, JS atar.
     const sources = hero.match(/<source[^>]*>/g) ?? [];
     expect(sources).toHaveLength(10);
     for (const s of sources) {
       expect(s).not.toMatch(/\ssrc=/);
-      expect(s).toMatch(/data-src="\/sniperespor-v2\/oyunlar\/[a-z0-9-]+\.(webm|mp4)"/);
+      expect(s).toMatch(/data-src="\/oyunlar\/[a-z0-9-]+\.(webm|mp4)"/);
     }
     expect(h).toContain('Yol Tarifi');
   });
@@ -102,10 +106,10 @@ describe('oyunlarımız', () => {
     for (const e of ['sparks', 'cubes', 'speed', 'glow']) expect(sec).toContain(`data-effect="${e}"`);
     const imgs = sec.match(/<img[^>]*>/g) ?? [];
     expect(imgs).toHaveLength(12);
-    for (const i of imgs) { expect(i).toContain('loading="lazy"'); expect(i).toMatch(/src="\/sniperespor-v2\/oyunlar\/kapak\/[a-z0-9-]+\.webp"/); }
+    for (const i of imgs) { expect(i).toContain('loading="lazy"'); expect(i).toMatch(/src="\/oyunlar\/kapak\/[a-z0-9-]+\.webp"/); }
     const videos = sec.match(/<video[^>]*>/g) ?? [];
     expect(videos).toHaveLength(12);
-    for (const v of videos) { expect(v).toContain('preload="none"'); expect(v).toContain('muted'); expect(v).toContain('poster="/sniperespor-v2/oyunlar/kapak/'); }
+    for (const v of videos) { expect(v).toContain('preload="none"'); expect(v).toContain('muted'); expect(v).toContain('poster="/oyunlar/kapak/'); }
     for (const s of sec.match(/<source[^>]*>/g) ?? []) expect(s).not.toMatch(/\ssrc=/);
   });
 });
@@ -124,7 +128,7 @@ describe('sistemler, turnuvalar, galeri, iletişim', () => {
     const h = html('index.html');
     const ts = h.indexOf('<section id="turnuvalar"');
     const sec = h.slice(ts, h.indexOf('</section>', ts));
-    expect(sec).toMatch(/class="arena-bg"[^>]*src="\/sniperespor-v2\/turnuvalar\/15-kasim-2026\/galeri\/large\/4\.webp"|src="\/sniperespor-v2\/turnuvalar\/15-kasim-2026\/galeri\/large\/4\.webp"[^>]*class="arena-bg"/);
+    expect(sec).toMatch(/class="arena-bg"[^>]*src="\/turnuvalar\/15-kasim-2026\/galeri\/large\/4\.webp"|src="\/turnuvalar\/15-kasim-2026\/galeri\/large\/4\.webp"[^>]*class="arena-bg"/);
     expect(sec.indexOf('class="drawer')).toBeGreaterThan(sec.indexOf('class="arena'));
     expect(sec).toContain('her ay en az bir turnuva');
     expect(sec).toContain('katılım tamamen ücretsizdir');
@@ -136,7 +140,7 @@ describe('sistemler, turnuvalar, galeri, iletişim', () => {
     const ts = h.indexOf('<section id="turnuvalar"');
     const sec = h.slice(ts, h.indexOf('</section>', ts));
     expect((sec.match(/class="arena[ "]/g) ?? []).length).toBe(1);
-    expect(sec).toMatch(/href="\/sniperespor-v2\/turnuvalar\/"[^>]*>Arşive gir/);
+    expect(sec).toMatch(/href="\/turnuvalar\/"[^>]*>Arşive gir/);
     expect((sec.match(/class="ticket"/g) ?? []).length).toBe(2);
     expect(sec).not.toContain('tour-card');
   });
@@ -144,20 +148,20 @@ describe('sistemler, turnuvalar, galeri, iletişim', () => {
     const h = html('index.html');
     for (const s of ['85 TL','80 TL','200 TL','Moza R3','Osmangazi Mah. Polat Cad. No:10A-B','09:00 – 01:00','0539 331 49 83'])
       expect(h).toContain(s);
-    expect(h).toContain('/sniperespor-v2/turnuvalar/15-kasim-2026/');
+    expect(h).toContain('/turnuvalar/15-kasim-2026/');
     // Galeri: 3 optimize görsel (srcset, /_astro/ webp/avif), lightbox büyük WebP'ye gider, orijinale değil.
     const gs = h.indexOf('<section id="galeri"');
     expect(gs).toBeGreaterThan(-1);
     const gal = h.slice(gs, h.indexOf('</section>', gs));
     const links = gal.match(/<a [^>]*data-lightbox[^>]*>/g) ?? [];
     expect(links).toHaveLength(3);
-    for (const a of links) expect(a).toMatch(/href="\/sniperespor-v2\/_astro\/[^"]+\.webp"/);
+    for (const a of links) expect(a).toMatch(/href="\/_astro\/[^"]+\.webp"/);
     const imgs = gal.match(/<img[^>]*>/g) ?? [];
     expect(imgs).toHaveLength(3);
-    for (const i of imgs) { expect(i).toMatch(/srcset="\/sniperespor-v2\/_astro\/[^"]+\.(webp|avif) \d+w/); expect(i).toContain('loading="lazy"'); }
+    for (const i of imgs) { expect(i).toMatch(/srcset="\/_astro\/[^"]+\.(webp|avif) \d+w/); expect(i).toContain('loading="lazy"'); }
     expect(gal).not.toMatch(/galeri\/[123]\.jpe?g/);
     // Turnuva kartı kapakları küçük türev kullanır.
-    expect(h).toMatch(/src="\/sniperespor-v2\/turnuvalar\/[^"]+\/thumb\/[^"]+\.webp"/);
+    expect(h).toMatch(/src="\/turnuvalar\/[^"]+\/thumb\/[^"]+\.webp"/);
     expect(h).not.toMatch(/kayıt ol|üye ol|giriş yap/i);
   });
 });
@@ -166,7 +170,7 @@ describe('turnuva sayfaları', () => {
   const t15 = () => html('turnuvalar/15-kasim-2026/index.html');
   const t8 = () => html('turnuvalar/8-mart-2026/index.html');
   const PAGES = ['index.html', 'turnuvalar/index.html', 'turnuvalar/15-kasim-2026/index.html', 'turnuvalar/8-mart-2026/index.html', '404.html'];
-  const BASE = '/sniperespor-v2/';
+  const BASE = '/';
   /** Kökten başlayan tüm href/src/poster ve srcset adresleri. */
   const rootPaths = (h: string) => [
     ...[...h.matchAll(/(?:href|src|poster)="(\/[^"]*)"/g)].map((m) => m[1]),
@@ -194,12 +198,12 @@ describe('turnuva sayfaları', () => {
     // Galeri: 6 görsel + 1 video; görsel lightbox'u büyük WebP, video orijinal mp4 ve poster.
     const links = h.match(/<a [^>]*data-lightbox[^>]*>/g) ?? [];
     expect(links).toHaveLength(7);
-    expect(links.filter((a) => /href="\/sniperespor-v2\/turnuvalar\/15-kasim-2026\/galeri\/large\/\d\.webp"/.test(a))).toHaveLength(6);
-    expect(links.filter((a) => a.includes('data-type="video"') && a.includes('href="/sniperespor-v2/turnuvalar/15-kasim-2026/galeri/1.mp4"'))).toHaveLength(1);
-    expect(h).toContain('/sniperespor-v2/turnuvalar/15-kasim-2026/galeri/thumb/1.webp');
+    expect(links.filter((a) => /href="\/turnuvalar\/15-kasim-2026\/galeri\/large\/\d\.webp"/.test(a))).toHaveLength(6);
+    expect(links.filter((a) => a.includes('data-type="video"') && a.includes('href="/turnuvalar/15-kasim-2026/galeri/1.mp4"'))).toHaveLength(1);
+    expect(h).toContain('/turnuvalar/15-kasim-2026/galeri/thumb/1.webp');
     expect(h).toContain('Turnuvanın en heyecanlı anları, öne çıkan vuruşlar ve e-spor merkezimizden manzaralar.');
-    expect(h).toContain('/sniperespor-v2/turnuvalar/15-kasim-2026/thumb/mvp.webp');
-    expect(h).toMatch(/property="og:image" content="https:\/\/omurbektass\.github\.io\/sniperespor-v2\/turnuvalar\/15-kasim-2026\/[^"]*thumb\/[^"]+\.webp"/);
+    expect(h).toContain('/turnuvalar/15-kasim-2026/thumb/mvp.webp');
+    expect(h).toMatch(/property="og:image" content="https:\/\/www\.sniperespormerkezi\.com\/turnuvalar\/15-kasim-2026\/[^"]*thumb\/[^"]+\.webp"/);
   });
 
   it('8 Mart: özel karakterler, final istatistiği yok', () => {
@@ -214,12 +218,12 @@ describe('turnuva sayfaları', () => {
 
   it('turnuva listesi yeniden eskiye, kartlarda kapak, tarih, oyun, MVP', () => {
     const h = html('turnuvalar/index.html');
-    const i15 = h.indexOf('/sniperespor-v2/turnuvalar/15-kasim-2026/');
-    const i8 = h.indexOf('/sniperespor-v2/turnuvalar/8-mart-2026/');
+    const i15 = h.indexOf('/turnuvalar/15-kasim-2026/');
+    const i8 = h.indexOf('/turnuvalar/8-mart-2026/');
     expect(i15).toBeGreaterThan(-1); expect(i8).toBeGreaterThan(i15);
     for (const s of ['15 Kasım 2026', '8 Mart 2026', 'Valorant', 'Jeanne', '愛してます']) expect(h).toContain(s);
-    expect(h).toMatch(/src="\/sniperespor-v2\/turnuvalar\/15-kasim-2026\/[^"]*thumb\/[^"]+\.webp"/);
-    expect(h).toMatch(/src="\/sniperespor-v2\/turnuvalar\/8-mart-2026\/[^"]*thumb\/[^"]+\.webp"/);
+    expect(h).toMatch(/src="\/turnuvalar\/15-kasim-2026\/[^"]*thumb\/[^"]+\.webp"/);
+    expect(h).toMatch(/src="\/turnuvalar\/8-mart-2026\/[^"]*thumb\/[^"]+\.webp"/);
   });
 
   it('boş değer sızmıyor', () => {
