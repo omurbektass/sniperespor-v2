@@ -193,6 +193,14 @@ const logoParts = [
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     text-align: center;
     padding: 3rem 0 5rem;
+    isolation: isolate;
+  }
+  /* Logo, yazılar ve butonların arkasında yumuşak, kenarlara doğru kaybolan gölge (tam karanlık değil) */
+  .hero-center::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: 50%; top: 3rem; bottom: 5rem; width: min(100%, 46rem); translate: -50% 0;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(5, 5, 8, .5) 0%, rgba(5, 5, 8, .34) 45%, rgba(5, 5, 8, 0) 100%);
+    filter: blur(14px);
   }
   /* Kafe logosu girişin merkezinde. Kalkanın içindeki öğeler (SNIPER, tüfek, INTERNET CAFE,
      SANCAKTEPE, 2019) ayrı katmanlardır ve 10 sn'lik döngüde sırayla büyüyüp eski hâline döner;
@@ -310,6 +318,7 @@ const logoParts = [
   }
   @media (max-width: 599px) {
     .hero-center { padding: 1.5rem 0 8.5rem; }
+    .hero-center::before { top: 1.5rem; bottom: 8.5rem; width: 120%; }
     .emblem { width: min(62vw, 240px); }
     .slide-cap { bottom: 5.3rem; column-gap: .6rem; }
     .slide-num { font-size: 1.9rem; }
