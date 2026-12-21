@@ -14,8 +14,9 @@ if (hero) {
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   const saveData = conn?.saveData === true;
 
-  // Video sadece: veri tasarrufu kapalıysa ve ekran ≥768px ise.
-  const videoAllowed = () => !saveData && window.innerWidth >= 768;
+  // Video her ekranda (telefon dahil) oynar; yalnızca veri tasarrufu açıksa poster kalır.
+  // Klipler küçük (0,4–2 MB) ve yalnızca sırası gelince iner.
+  const videoAllowed = () => !saveData;
 
   let current = Math.max(0, slides.findIndex((s) => s.classList.contains('is-active')));
   let visible = true;
@@ -30,6 +31,7 @@ if (hero) {
     });
     v.dataset.loaded = '1';
     v.muted = true;
+    v.preload = 'auto';
     v.load();
   }
 
@@ -40,7 +42,11 @@ if (hero) {
       if (!v) return;
       if (i === current && run) {
         loadVideo(v);
+        v.muted = true; // iOS: sessiz değilse otomatik oynatmaz
         v.play().catch(() => { /* klip yoksa veya engellendiyse poster kalır */ });
+        // Geçiş takılmasın: sıradaki slaytın klibini şimdiden hazırla
+        const nv = videoOf((current + 1) % slides.length);
+        if (nv) loadVideo(nv);
       } else if (!v.paused) {
         v.pause();
       }
