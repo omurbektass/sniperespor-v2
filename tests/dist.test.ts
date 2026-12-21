@@ -32,7 +32,12 @@ describe('temel düzen', () => {
     expect(g).toMatch(/<h1 class="emblem[^"]*"[^>]*>\s*<span class="sr-only"[^>]*>Sniper Espor Merkezi<\/span>/);
     expect(g).not.toContain('title-main');
     expect(g).not.toContain('ESPOR MERKEZİ</span>');
-    expect(g).toContain('src="/sniperespor-v2/logo-800.webp"');
+    expect(g).toContain('src="/sniperespor-v2/logo-katman/kalkan.webp"');
+    for (const part of ['sniper', 'tufek', 'internet-cafe', 'sancaktepe', 'yil']) {
+      expect(g).toContain(`src="/sniperespor-v2/logo-katman/${part}.webp"`);
+      expect(fs.statSync(`public/logo-katman/${part}.webp`).size).toBeLessThan(120_000);
+    }
+    expect(g).not.toContain('emblem-ring');
     expect(g).not.toContain('class="scope"');
     expect(fs.statSync('public/logo-800.webp').size).toBeLessThan(200_000);
     expect(h).toContain('<link rel="icon" type="image/png" sizes="48x48" href="/sniperespor-v2/favicon.png"');
