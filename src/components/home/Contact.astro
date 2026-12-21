@@ -84,6 +84,10 @@ const igHandle = '@' + site.instagram.replace(/\/+$/, '').split('/').pop();
   a.ct-big:hover { color: var(--orange); }
   .ct-link { display: inline-block; margin-top: .25rem; font-weight: 700; text-decoration: none; }
   .ct-link:hover { text-decoration: underline; }
+  @media (max-width: 899px) {
+    .ct-link, a.ct-big { display: inline-flex; align-items: center; min-height: 44px; }
+    .ct-link { margin-top: 0; }
+  }
   .ct-wa { align-self: flex-start; background: linear-gradient(90deg, #1ebe5a, #25d366); }
   .ct-wa:hover { box-shadow: 0 8px 28px rgba(37,211,102,.4); }
   .ct-map {

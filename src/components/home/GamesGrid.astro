@@ -20,16 +20,21 @@ import { whatsappUrl } from '../../lib/whatsapp';
 </section>
 
 <script>
-  // Her kartta, yalnızca fareli cihazlarda hover/odakta klip oynar.
-  // Kaynaklar ilk hover'da atanır: sayfa açılışında video inmez.
+  // Fareli cihazlarda klip hover/odakta oynar. Dokunmatik cihazlarda (telefon) ekranın
+  // ortasındaki şeride giren kartın klibi kendiliğinden oynar; aynı anda tek klip.
+  // Kaynaklar ilk oynatmada atanır: sayfa açılışında video inmez. Veri tasarrufu açıksa oynamaz.
   const hover = window.matchMedia('(hover: hover)');
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  let current: HTMLVideoElement | null = null;
 
-  document.querySelectorAll<HTMLElement>('#oyunlar .game-card').forEach((card) => {
+  type MidCard = HTMLElement & { __mid?: (on: boolean) => void };
+  document.querySelectorAll<MidCard>('#oyunlar .game-card').forEach((card) => {
     const v = card.querySelector<HTMLVideoElement>('.gc-video');
     if (!v) return;
     const start = () => {
-      if (!hover.matches || saveData) return;
+      if (saveData) return;
+      if (current && current !== v) { current.classList.remove('is-playing'); current.pause(); }
+      current = v;
       if (!v.dataset.loaded) {
         v.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => { s.src = s.dataset.src!; });
         v.dataset.loaded = '1';
@@ -38,12 +43,26 @@ import { whatsappUrl } from '../../lib/whatsapp';
       }
       v.play().then(() => v.classList.add('is-playing')).catch(() => { /* klip yoksa görsel kalır */ });
     };
-    const stop = () => { v.classList.remove('is-playing'); if (!v.paused) v.pause(); };
-    card.addEventListener('mouseenter', start);
-    card.addEventListener('mouseleave', stop);
+    const stop = () => { v.classList.remove('is-playing'); if (!v.paused) v.pause(); if (current === v) current = null; };
+    const hoverOnly = (fn: () => void) => () => { if (hover.matches) fn(); };
+    card.addEventListener('mouseenter', hoverOnly(start));
+    card.addEventListener('mouseleave', hoverOnly(stop));
     card.addEventListener('focus', start);
     card.addEventListener('blur', stop);
+    card.__mid = (on: boolean) => { if (hover.matches) return; if (on) start(); else stop(); };
   });
+
+  // Dokunmatik: ekranın ortasındaki %30'luk şerit
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      // Aynı satırdaki iki kart birlikte girer: ilk (soldaki) oynar, çıkanlar durur.
+      const card = (e: IntersectionObserverEntry) => e.target as MidCard;
+      entries.filter((e) => !e.isIntersecting).forEach((e) => card(e).__mid?.(false));
+      const first = entries.find((e) => e.isIntersecting);
+      if (first) card(first).__mid?.(true);
+    }, { rootMargin: '-35% 0px -35% 0px' });
+    document.querySelectorAll<HTMLElement>('#oyunlar .game-card').forEach((c) => io.observe(c));
+  }
 </script>
 
 <style>

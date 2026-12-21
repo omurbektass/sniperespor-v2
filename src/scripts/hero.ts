@@ -1,3 +1,4 @@
+import { onSwipe } from './swipe';
 // Giriş bölümü: 7 sn'de bir oyun slaytı değişir. Süre, ilerleme çubuğunun CSS
 // animasyonuyla tutulur; böylece duraklatma (sekme gizli / bölüm ekran dışı /
 // durdur düğmesi) çubuğu ve sayacı birlikte dondurur. Site sahibinin isteğiyle
@@ -85,6 +86,8 @@ if (hero) {
   });
 
   dots.forEach((d) => d.addEventListener('click', () => go(Number(d.dataset.index))));
+  // Telefonda parmakla sola/sağa kaydırarak slayt değiştirme
+  onSwipe(hero, (d) => go(current + d));
 
   hero.addEventListener('keydown', (e) => {
     if (!(e.target instanceof HTMLElement) || !e.target.classList.contains('dot')) return;

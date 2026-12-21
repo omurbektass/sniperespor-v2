@@ -60,7 +60,8 @@ const boxes = [
   @keyframes th-drift { from { transform: scale(1.05) translate(0, 0); } to { transform: scale(1.14) translate(-2%, -2%); } }
   .th-in { display: grid; justify-items: center; }
   .th-back {
-    justify-self: start; margin-bottom: clamp(1.4rem, 4vw, 2.4rem); color: var(--muted); text-decoration: none;
+    justify-self: start; margin-bottom: clamp(1rem, 3vw, 2rem); color: var(--muted); text-decoration: none;
+    display: inline-flex; align-items: center; gap: .3rem; min-height: 44px;
     font: 600 .95rem var(--font-head); letter-spacing: .06em; text-transform: uppercase; transition: color .2s;
   }
   .th-back span { display: inline-block; transition: transform .25s; }

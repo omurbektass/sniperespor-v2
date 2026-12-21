@@ -1,3 +1,4 @@
+import { onSwipe } from './swipe';
 /**
  * Genel lightbox: root içindeki her `[data-lightbox]` bağlantısı (görsel ya da
  * `data-type="video"` ile video) native <dialog> içinde açılır.
@@ -86,6 +87,9 @@ export function initLightbox(root: HTMLElement): void {
     else if (t.closest('.lb-prev')) show(index - 1);
     else if (t.closest('.lb-next')) show(index + 1);
   });
+
+  // Telefonda parmakla kaydırarak önceki/sonraki (video kontrollerinin üzerinde değil)
+  if (multi) onSwipe(dlg, (d) => show(index + d), (t) => t.tagName === 'VIDEO');
 
   dlg.addEventListener('keydown', (e) => {
     // Video odaktayken oklar videoda ileri/geri sarar; galeriyi değiştirmez.
